@@ -1,0 +1,48 @@
+{
+  "kg_entities": {
+    "concepts": 66,
+    "skills": 9,
+    "problems": 330,
+    "domains": 1
+  },
+  "learners": {
+    "train": 112,
+    "val": 24,
+    "test": 24
+  },
+  "invalid_problem_ids": [],
+  "invalid_concept_ids": [],
+  "invalid_skill_ids": [],
+  "invalid_problem_concept_links": [],
+  "invalid_concept_skill_links": [],
+  "invalid_prerequisite_references": [],
+  "invalid_interaction_orders": [],
+  "learner_overlap": 0,
+  "unassigned_interaction_learners": [],
+  "split_learners_without_interactions": [],
+  "counts": {
+    "invalid_problem_ids": 0,
+    "invalid_concept_ids": 0,
+    "invalid_skill_ids": 0,
+    "invalid_problem_concept_links": 0,
+    "invalid_concept_skill_links": 0,
+    "invalid_prerequisite_references": 0,
+    "invalid_interaction_orders": 0,
+    "learner_overlap": 0,
+    "unassigned_interaction_learners": 0,
+    "split_learners_without_interactions": 0,
+    "invalid_reference_states": 0
+  },
+  "interaction_records": 5638,
+  "kg_relationships": {
+    "CONTAINS": 75,
+    "HAS_PROBLEM": 330,
+    "PREREQUISITE_OF": 94
+  },
+  "invalid_reference_states": 0,
+  "reference_state_rows": {
+    "train": 3963,
+    "val": 830,
+    "test": 845
+  }
+}

@@ -1,8 +1,8 @@
 # Adaptive tutoring state representation
 
-This repository implements the KG + learner history → temporal learner state → local graph → GAT → fixed-size learner-state embedding stage. It ends at an embedding suitable for a later downstream component.
+This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, plus the graph-conditioned Qwen PPO policy components. GAT pretraining remains its existing next-correctness self-supervised stage. PPO loads and freezes that encoder, initializes a linear graph-to-Qwen projection, and trains the projection alongside whichever Qwen parameters are enabled (including PEFT/LoRA adapters, when supplied).
 
-> This stage ends at learner-state representation using the KG and GAT. Qwen policy learning, tutoring action selection, reward modeling, PPO, and GRPO are implemented in a later stage.
+> Projection has no separate pretraining stage, dataset, or action-label objective. PPO action log probabilities and reward-derived advantages provide its learning signal. GRPO is not implemented.
 
 ## Supplied data and KG
 
@@ -63,4 +63,13 @@ Training caps and other settings are in `configs/config.yaml`. Training saves `a
 
 For a state `S_t`, construct the history prefix `[e_1,...,e_t]`; select an `h`-hop local graph with `N` nodes and `E` directed links; build `x ∈ R^(N×16)` and `edge_index ∈ Z^(2×(E+N))` (the extra `N` edges are self-loops); the GAT produces `H ∈ R^(N×128)`; current-node pooling returns `z_t ∈ R^128`. A run writes a real test learner example and prints the observed node/edge counts and tensor dimensions.
 
-The GAT learns a useful embedding only to the extent supported by the next-correctness proxy task. It is not trained as a tutoring policy, and later policy learning should consume the saved embedding separately.
+`adaptive_tutor.models.policy.GraphQwenPolicy` takes the pretrained GAT and a Hugging Face causal Qwen model (which may already be PEFT wrapped). It computes frozen GAT representations and feeds their learned linear projection as `inputs_embeds` to Qwen; sampled vocabulary tokens define the categorical tutoring policy, so no ground-truth action labels are required. `adaptive_tutor.training.ppo.make_ppo_optimizer` includes the projector and every explicitly trainable Qwen/LoRA parameter. `clipped_policy_loss` and `ppo_update` implement the clipped PPO policy objective; callers provide action tokens, their rollout log probabilities, and reward-derived advantages from the tutoring environment. The repository has no environment/reward rollout driver or PEFT dependency yet, so it exposes the policy/update integration without inventing environment behavior. GAT pretraining, its objective, and its checkpoint format remain unchanged.
+
+The configured base model is `Qwen/Qwen2.5-1.5B`. Install dependencies and load it for a text-generation smoke run with:
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/chat_qwen.py "Explain fractions to a middle-school learner."
+```
+
+The first run downloads the weights from Hugging Face and caches them locally. You can change the `qwen.model_name` value in `configs/config.yaml`. Loading/generating with Qwen does not require Neo4j; the GAT state pipeline still does.

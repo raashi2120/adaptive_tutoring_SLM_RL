@@ -20,6 +20,8 @@ gat:
   num_heads: 4
   dropout: 0.2
   aggregation: current
+qwen:
+  model_name: Qwen/Qwen2.5-1.5B
 training:
   batch_size: 32
   learning_rate: 0.001

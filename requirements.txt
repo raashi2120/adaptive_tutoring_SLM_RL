@@ -3,4 +3,5 @@ PyYAML>=6.0
 neo4j>=5.0
 python-dotenv>=1.0
 transformers>=4.37
+peft>=0.10
 pandas

@@ -1,6 +1,6 @@
 # Adaptive tutoring state representation
 
-This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, plus the graph-conditioned Qwen PPO policy components. GAT pretraining remains its existing next-correctness self-supervised stage. PPO loads and freezes that encoder, initializes a linear graph-to-Qwen projection, and trains the projection alongside whichever Qwen parameters are enabled (including PEFT/LoRA adapters, when supplied).
+This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, followed by graph-conditioned Qwen PPO training in a configurable stochastic learner simulator. GAT pretraining remains unchanged. PPO loads and freezes that encoder, initializes a linear graph-to-Qwen projection, and updates the projection and Qwen LoRA adapters from simulated mastery-change rewards.
 
 > Projection has no separate pretraining stage, dataset, or action-label objective. PPO action log probabilities and reward-derived advantages provide its learning signal. GRPO is not implemented.
 
@@ -54,16 +54,29 @@ Training caps and other settings are in `configs/config.yaml`. Training saves `a
 - `adaptive_tutor/kg/`: live Neo4j loading, local graph representation, and validation.
 - `adaptive_tutor/learner/`: interaction schema loading, chronological grouping, leakage-safe prefix states, and per-concept feature statistics.
 - `adaptive_tutor/graph/`: configurable local subgraphs, numerical features, and directed tensor construction.
-- `adaptive_tutor/models/`: GAT encoder and state pooling.
-- `adaptive_tutor/training/`: next-event correctness objective, training, and evaluation.
-- `scripts/`: import supplied files, validate source data, materialize states, and run training/evaluation.
-- `tests/`: offline KG fixture, temporal state/leakage, and GAT checks.
+- `adaptive_tutor/models/`: GAT encoder, graph-to-Qwen projection, Qwen loader, and autoregressive policy.
+- `adaptive_tutor/env/`: stochastic simulated learner with configurable quiz, action effects, and mastery updates.
+- `adaptive_tutor/training/`: GAT next-event objective plus PPO rollout objectives and optimizer.
+- `scripts/`: import supplied files, validate and materialize states, pretrain GAT, and train the PPO tutor.
+- `tests/`: offline KG fixture, temporal leakage, simulator behavior, and PPO gradient/freeze checks.
 
 ## Data flow and dimensions
 
 For a state `S_t`, construct the history prefix `[e_1,...,e_t]`; select an `h`-hop local graph with `N` nodes and `E` directed links; build `x ∈ R^(N×16)` and `edge_index ∈ Z^(2×(E+N))` (the extra `N` edges are self-loops); the GAT produces `H ∈ R^(N×128)`; current-node pooling returns `z_t ∈ R^128`. A run writes a real test learner example and prints the observed node/edge counts and tensor dimensions.
 
-`adaptive_tutor.models.policy.GraphQwenPolicy` takes the pretrained GAT and a Hugging Face causal Qwen model (which may already be PEFT wrapped). It computes frozen GAT representations and feeds their learned linear projection as `inputs_embeds` to Qwen; sampled vocabulary tokens define the categorical tutoring policy, so no ground-truth action labels are required. `adaptive_tutor.training.ppo.make_ppo_optimizer` includes the projector and every explicitly trainable Qwen/LoRA parameter. `clipped_policy_loss` and `ppo_update` implement the clipped PPO policy objective; callers provide action tokens, their rollout log probabilities, and reward-derived advantages from the tutoring environment. The repository has no environment/reward rollout driver or PEFT dependency yet, so it exposes the policy/update integration without inventing environment behavior. GAT pretraining, its objective, and its checkpoint format remain unchanged.
+`adaptive_tutor.models.policy.GraphQwenPolicy` conditions Qwen on the frozen GAT representation through the trainable projection token, plus a text prompt containing the current learner context. Qwen's language-model probabilities select one of five allowed strategies (Quiz, Practice, Hint, Feedback, Example), then Qwen generates the tutoring response. PPO scores the selected action and generated response tokens together. A reference distribution comes from the same frozen Qwen base weights with its LoRA adapter disabled; a configurable KL penalty keeps the tuned policy near that reference. There are no optimal-action labels and no projection pretraining phase. `adaptive_tutor.env.LearnerSimulator` receives that action and response, samples a same-concept quiz outcome, updates mastery, and returns exactly `mastery_after - mastery_before` as environment reward. Response quality is passed through but not scored in the initial simulator. `adaptive_tutor.training.ppo` combines clipped policy/value losses and reference KL regularization; LoRA and projector parameters are included, while GAT parameters remain frozen.
+
+## PPO simulator training
+
+First run GAT pretraining as described above so `artifacts/gat_checkpoint.pt` exists. Then run:
+
+```powershell
+python scripts/train_ppo.py
+```
+
+The PPO script starts episodes from prefixes of the training-split learner histories, freezes the pretrained GAT, loads Qwen with LoRA, and runs simulated multi-turn tutoring. The simulator's action effects, logistic response parameters, quiz difficulty, mastery update (`alpha: 0.2`), and seed are in `configs/config.yaml`. It logs mastery before/after, action, quiz difficulty, probability of correctness, outcome, and reward. It does not score the generated response text yet. The resulting adapter, projector/value checkpoint, and episode metrics are written to `artifacts/ppo/`.
+
+This environment is a controllable development simulator, not a validated model of human learning. Simulation reward improvements should not be interpreted as evidence of real-world tutoring effectiveness.
 
 The configured base model is `Qwen/Qwen2.5-1.5B`. Install dependencies and load it for a text-generation smoke run with:
 

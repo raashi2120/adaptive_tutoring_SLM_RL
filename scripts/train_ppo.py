@@ -1,0 +1,123 @@
+"""PPO fine-tuning of Qwen action+response generation in the learner simulator."""
+import json
+import random
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+
+import torch
+import yaml
+
+from adaptive_tutor.env.learner_simulator import LearnerSimulator
+from adaptive_tutor.io import read_jsonl
+from adaptive_tutor.kg.neo4j_loader import load_kg
+from adaptive_tutor.learner.interaction_loader import load_interactions
+from adaptive_tutor.learner.state_builder import state_from_prefix
+from adaptive_tutor.learner.temporal_utils import chronological_groups
+from adaptive_tutor.models.gat import GATEncoder
+from adaptive_tutor.models.policy import GraphQwenPolicy, load_frozen_gat_checkpoint
+from adaptive_tutor.models.qwen import load_qwen
+from adaptive_tutor.training.ppo import make_ppo_optimizer, ppo_update
+from adaptive_tutor.training.rollouts import collect_episode
+
+
+def build_gat(config, device, checkpoint_path):
+    g = config["gat"]
+    gat = GATEncoder(g["input_dim"], g["hidden_dim"], g["output_dim"],
+                     g["num_layers"], g["num_heads"], g["dropout"]).to(device)
+    load_frozen_gat_checkpoint(gat, checkpoint_path, map_location=device)
+    return gat
+
+
+def choose_start(groups, allowed_learners, rng, config, kg):
+    candidates = [learner for learner in allowed_learners if groups.get(learner)]
+    if not candidates:
+        raise ValueError("Training split has no learners with interaction history")
+    learner = rng.choice(candidates)
+    events = groups[learner]
+    end = rng.randrange(1, len(events) + 1)
+    history = events[:end]
+    state = state_from_prefix(
+        learner, history, history[-1], config["features"]["recent_window"],
+        config["features"]["mastery_default"], kg)
+    return state, history
+
+
+def main():
+    config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
+    ppo_cfg = config["ppo"]
+    random.seed(ppo_cfg["seed"])
+    torch.manual_seed(ppo_cfg["seed"])
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    checkpoint_path = root / config["training"]["output_dir"] / "gat_checkpoint.pt"
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(
+            f"Missing {checkpoint_path}; run `python scripts/train.py` to pretrain GAT first")
+
+    kg = load_kg()
+    raw_dir = root / config["data"]["raw_dir"]
+    interactions = load_interactions(raw_dir / config["data"]["interactions_file"])
+    groups = chronological_groups(interactions)
+    train_learners = {row["learner_id"] for row in read_jsonl(
+        raw_dir / config["data"]["train_states_file"])}
+
+    gat = build_gat(config, device, checkpoint_path)
+    tokenizer, qwen = load_qwen(
+        config["qwen"]["model_name"], device=device,
+        lora=config["qwen"].get("lora"))
+    policy = GraphQwenPolicy(gat, qwen, tokenizer,
+                             generation=config["qwen"].get("generation", {})).to(device)
+    policy.freeze_gat()
+    optimizer = make_ppo_optimizer(policy, ppo_cfg["learning_rate"],
+                                   ppo_cfg.get("weight_decay", 0.01))
+    simulator = LearnerSimulator(
+        kg, config["simulator"], seed=config["simulator"]["seed"],
+        state_config=config["features"])
+    rng = random.Random(ppo_cfg["seed"])
+    output_dir = root / ppo_cfg["output_dir"]
+    output_dir.mkdir(parents=True, exist_ok=True)
+    metrics = []
+
+    for episode in range(ppo_cfg["episodes"]):
+        state, history = choose_start(groups, train_learners, rng, config, kg)
+        transitions, advantages, returns, logs = collect_episode(
+            policy, simulator, kg, state, history, config, device,
+            ppo_cfg["seed"] + episode)
+        episode_metrics = []
+        for _ in range(ppo_cfg["ppo_epochs"]):
+            stats = ppo_update(
+                policy, optimizer, transitions, advantages, returns,
+                clip_range=ppo_cfg["clip_range"],
+                kl_coefficient=ppo_cfg["kl_coefficient"],
+                value_coefficient=ppo_cfg["value_coefficient"],
+                entropy_coefficient=ppo_cfg["entropy_coefficient"],
+                max_grad_norm=ppo_cfg["max_grad_norm"])
+            episode_metrics.append({key: float(value.cpu()) for key, value in stats.items()})
+        metrics.append({
+            "episode": episode + 1,
+            "total_reward": sum(item["reward"] for item in transitions),
+            "mastery_start": logs[0]["mastery_before"],
+            "mastery_end": logs[-1]["mastery_after"],
+            "action_counts": {action: sum(item["action"] == action for item in logs)
+                              for action in ("Quiz", "Practice", "Hint", "Feedback", "Example")},
+            "updates": episode_metrics,
+            "transitions": logs,
+        })
+        if (episode + 1) % 10 == 0:
+            print(f"episode {episode + 1}/{ppo_cfg['episodes']} reward={metrics[-1]['total_reward']:.4f}")
+
+    torch.save({"projection": policy.projection.state_dict(),
+                "value_head": policy.value_head.state_dict(),
+                "config": config}, output_dir / "ppo_policy.pt")
+    qwen_out = output_dir / "qwen_lora"
+    qwen_out.mkdir(parents=True, exist_ok=True)
+    qwen.save_pretrained(qwen_out)
+    tokenizer.save_pretrained(qwen_out)
+    (output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    print(f"Saved PPO policy to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

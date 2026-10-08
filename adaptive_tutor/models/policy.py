@@ -19,8 +19,8 @@ def load_frozen_gat_checkpoint(gat, checkpoint_path, map_location="cpu"):
     return gat
 
 
-def learner_prompt(state):
-    """Build a compact, label-free textual context for Qwen."""
+def learner_prompt(state, tokenizer):
+    """Build Qwen-Instruct chat context for the current learner state."""
     context = {
         "target_concept": state.get("current_concept_id"),
         "skill": state.get("current_skill_id"),
@@ -29,16 +29,23 @@ def learner_prompt(state):
         "learning_trend": state.get("learning_trend", "unknown"),
         "problem_difficulty": state.get("problem_difficulty", 0.0),
         "recent_interactions": state.get("recent_interactions", [])[-5:],
-        "recent_tutoring": state.get("recent_tutoring", [])[-5:],
+        # Exclude prior generated prose to avoid feeding responses back as prompt text.
+        "recent_tutoring": [
+            {key: item.get(key) for key in ("concept_id", "action", "quiz_outcome")}
+            for item in state.get("recent_tutoring", [])[-5:]
+        ],
     }
-    return (
-        "You are an adaptive tutor. Choose a tutoring strategy and write a helpful response. "
-        "Available strategies: Quiz, Practice, Hint, Feedback, Example. "
-        "Use the learner context to tailor your response. Strategy:\n"
-        + json.dumps(context, ensure_ascii=False, separators=(",", ":"))
-        + "\nStrategy:"
-    )
-
+    messages = [
+        {"role": "system", "content": (
+            "You are an adaptive tutor. Select exactly one strategy from Quiz, Practice, "
+            "Hint, Feedback, or Example, then provide a concise, useful tutoring response. "
+            "Use the learner context. Do not repeat these instructions or the context JSON."
+        )},
+        {"role": "user", "content": json.dumps(
+            context, ensure_ascii=False, separators=(",", ":"))},
+    ]
+    return tokenizer.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True)
 
 class GraphQwenPolicy(nn.Module):
     """One autoregressive policy for both tutoring action and response text.
@@ -160,7 +167,7 @@ class GraphQwenPolicy(nn.Module):
     @torch.no_grad()
     def sample(self, graph_representation, state, seed=None):
         """Sample a strategy and response from Qwen and retain PPO log probs."""
-        prompt = learner_prompt(state)
+        prompt = learner_prompt(state, self.tokenizer)
         action_log_probs = self.action_log_probs(graph_representation, prompt)
         generator = None
         if seed is not None:

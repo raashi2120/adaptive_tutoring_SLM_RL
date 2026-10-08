@@ -13,6 +13,7 @@ import yaml
 from adaptive_tutor.env.learner_simulator import LearnerSimulator
 from adaptive_tutor.io import read_jsonl
 from adaptive_tutor.kg.neo4j_loader import load_kg
+from adaptive_tutor.kg.snapshot_loader import load_kg_snapshot
 from adaptive_tutor.learner.interaction_loader import load_interactions
 from adaptive_tutor.learner.state_builder import state_from_prefix
 from adaptive_tutor.learner.temporal_utils import chronological_groups
@@ -56,7 +57,12 @@ def main():
         raise FileNotFoundError(
             f"Missing {checkpoint_path}; run `python scripts/train.py` to pretrain GAT first")
 
-    kg = load_kg()
+    snapshot_path = config["kg"].get("snapshot_file")
+    if snapshot_path:
+        kg = load_kg_snapshot(root / snapshot_path)
+        print(f"Loaded KG snapshot from {root / snapshot_path}")
+    else:
+        kg = load_kg()
     raw_dir = root / config["data"]["raw_dir"]
     interactions = load_interactions(raw_dir / config["data"]["interactions_file"])
     groups = chronological_groups(interactions)

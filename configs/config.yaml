@@ -7,6 +7,8 @@ data:
   processed_dir: data/processed
 kg:
   source: neo4j
+  # Neo4j Browser relationship export used by train_ppo.py (no Aura needed).
+  snapshot_file: artifacts/kg_snapshot.json
   local_hops: 1
 features:
   recent_window: 5

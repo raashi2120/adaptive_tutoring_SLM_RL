@@ -9,6 +9,7 @@
   },
   "kg": {
     "source": "neo4j",
+    "snapshot_file": "artifacts/kg_snapshot.json",
     "local_hops": 1
   },
   "features": {
@@ -24,6 +25,69 @@
     "num_heads": 4,
     "dropout": 0.2,
     "aggregation": "current"
+  },
+  "qwen": {
+    "model_name": "Qwen/Qwen2.5-1.5B",
+    "lora": {
+      "enabled": true,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "generation": {
+      "max_new_tokens": 48,
+      "temperature": 0.8
+    }
+  },
+  "simulator": {
+    "seed": 42,
+    "default_mastery": 0.0,
+    "quiz_difficulty": 0.5,
+    "difficulty_scale": 5.0,
+    "simulated_response_time_seconds": 60.0,
+    "action_effects": {
+      "Quiz": 0.6,
+      "Practice": 0.7,
+      "Hint": 0.5,
+      "Feedback": 0.6,
+      "Example": 0.65
+    },
+    "learner_response": {
+      "beta_mastery": 2.0,
+      "beta_effect": 1.0,
+      "beta_difficulty": 1.0,
+      "bias": 0.0
+    },
+    "mastery_update": {
+      "alpha": 0.2,
+      "correct_gain": 1.0,
+      "incorrect_gain": 0.25
+    }
+  },
+  "ppo": {
+    "seed": 42,
+    "episodes": 100,
+    "episode_steps": 5,
+    "ppo_epochs": 2,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "kl_coefficient": 0.02,
+    "value_coefficient": 0.5,
+    "entropy_coefficient": 0.01,
+    "max_grad_norm": 1.0,
+    "output_dir": "artifacts/ppo"
   },
   "training": {
     "batch_size": 32,

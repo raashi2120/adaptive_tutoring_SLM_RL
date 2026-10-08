@@ -1,0 +1,57 @@
+{
+  "train_examples": 256,
+  "validation_examples": 64,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6917820398230106,
+      "validation": {
+        "loss": 0.6768140643835068,
+        "accuracy": 0.671875,
+        "auc": 0.553156146179402,
+        "examples": 64
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6896004136651754,
+      "validation": {
+        "loss": 0.6692336294800043,
+        "accuracy": 0.671875,
+        "auc": 0.5514950166112956,
+        "examples": 64
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6896068730857223,
+      "validation": {
+        "loss": 0.6634339513257146,
+        "accuracy": 0.671875,
+        "auc": 0.5658914728682171,
+        "examples": 64
+      }
+    }
+  ],
+  "test": {
+    "loss": 0.668332064524293,
+    "accuracy": 0.640625,
+    "auc": 0.7009544008483564,
+    "examples": 64
+  },
+  "example_dimensions": {
+    "local_nodes": 17,
+    "edge_index_edges_including_self_loops": 44,
+    "node_features": [
+      17,
+      16
+    ],
+    "node_embeddings": [
+      17,
+      128
+    ],
+    "state_embedding": [
+      128
+    ]
+  }
+}

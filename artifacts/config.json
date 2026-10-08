@@ -1,0 +1,37 @@
+{
+  "data": {
+    "raw_dir": "data/raw",
+    "interactions_file": "interactions.jsonl",
+    "train_states_file": "learner_states_train.jsonl",
+    "validation_states_file": "learner_states_val.jsonl",
+    "test_states_file": "learner_states_test.jsonl",
+    "processed_dir": "data/processed"
+  },
+  "kg": {
+    "source": "neo4j",
+    "local_hops": 1
+  },
+  "features": {
+    "recent_window": 5,
+    "mastery_default": 0.0,
+    "response_time_scale_seconds": 120.0
+  },
+  "gat": {
+    "input_dim": 16,
+    "hidden_dim": 32,
+    "output_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "dropout": 0.2,
+    "aggregation": "current"
+  },
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "epochs": 3,
+    "max_train_examples": 256,
+    "max_eval_examples": 64,
+    "seed": 42,
+    "output_dir": "artifacts"
+  }
+}

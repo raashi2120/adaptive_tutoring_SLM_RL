@@ -1,6 +1,7 @@
 """PPO fine-tuning of Qwen action+response generation in the learner simulator."""
 import json
 import random
+import time
 from pathlib import Path
 import sys
 
@@ -60,22 +61,28 @@ def main():
     snapshot_path = config["kg"].get("snapshot_file")
     if snapshot_path:
         kg = load_kg_snapshot(root / snapshot_path)
-        print(f"Loaded KG snapshot from {root / snapshot_path}")
+        print(f"Loaded KG snapshot from {root / snapshot_path}", flush=True)
     else:
         kg = load_kg()
+        print("Loaded KG from Neo4j", flush=True)
     raw_dir = root / config["data"]["raw_dir"]
     interactions = load_interactions(raw_dir / config["data"]["interactions_file"])
     groups = chronological_groups(interactions)
     train_learners = {row["learner_id"] for row in read_jsonl(
         raw_dir / config["data"]["train_states_file"])}
 
+    print(f"Loading frozen GAT checkpoint from {checkpoint_path}...", flush=True)
     gat = build_gat(config, device, checkpoint_path)
+    print("Frozen GAT checkpoint loaded.", flush=True)
+    print(f"Loading Qwen model {config['qwen']['model_name']} on {device}...", flush=True)
     tokenizer, qwen = load_qwen(
         config["qwen"]["model_name"], device=device,
         lora=config["qwen"].get("lora"))
+    print("Qwen model and tokenizer loaded.", flush=True)
     policy = GraphQwenPolicy(gat, qwen, tokenizer,
                              generation=config["qwen"].get("generation", {})).to(device)
     policy.freeze_gat()
+    print("Policy initialized; preparing PPO optimizer and simulator...", flush=True)
     optimizer = make_ppo_optimizer(policy, ppo_cfg["learning_rate"],
                                    ppo_cfg.get("weight_decay", 0.01))
     simulator = LearnerSimulator(
@@ -87,10 +94,16 @@ def main():
     metrics = []
 
     for episode in range(ppo_cfg["episodes"]):
+        episode_started = time.perf_counter()
+        print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: choosing start state...", flush=True)
         state, history = choose_start(groups, train_learners, rng, config, kg)
+        print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: collecting {ppo_cfg['episode_steps']} rollout turns...", flush=True)
+        def report_turn(turn, status):
+            print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: turn {turn}/{ppo_cfg['episode_steps']} {status}.", flush=True)
         transitions, advantages, returns, logs = collect_episode(
             policy, simulator, kg, state, history, config, device,
-            ppo_cfg["seed"] + episode)
+            ppo_cfg["seed"] + episode, progress_callback=report_turn)
+        print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: rollout complete; running {ppo_cfg['ppo_epochs']} PPO updates...", flush=True)
         episode_metrics = []
         for _ in range(ppo_cfg["ppo_epochs"]):
             stats = ppo_update(
@@ -111,9 +124,11 @@ def main():
             "updates": episode_metrics,
             "transitions": logs,
         })
-        if (episode + 1) % 10 == 0:
-            print(f"episode {episode + 1}/{ppo_cfg['episodes']} reward={metrics[-1]['total_reward']:.4f}")
+        print(f"Episode {episode + 1}/{ppo_cfg['episodes']} complete; "
+              f"reward={metrics[-1]['total_reward']:.4f}; "
+              f"elapsed={time.perf_counter() - episode_started:.1f}s", flush=True)
 
+    print("All episodes complete; saving PPO policy, Qwen adapter, and metrics...", flush=True)
     torch.save({"projection": policy.projection.state_dict(),
                 "value_head": policy.value_head.state_dict(),
                 "config": config}, output_dir / "ppo_policy.pt")

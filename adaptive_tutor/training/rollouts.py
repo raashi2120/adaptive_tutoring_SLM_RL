@@ -16,19 +16,23 @@ def graph_embedding(policy, kg, state, history, config, device):
 
 
 def collect_episode(policy, simulator, kg, initial_state, history, config,
-                    device, episode_seed):
+                    device, episode_seed, progress_callback=None):
     """Collect one multi-turn generated-response trajectory and its GAE values."""
     policy.eval()
     current_state = simulator.reset(initial_state, history, seed=episode_seed)
     transitions, logs = [], []
     target = initial_state["current_concept_id"]
     for turn in range(config["ppo"]["episode_steps"]):
+        if progress_callback:
+            progress_callback(turn + 1, "generating")
         current_history = simulator.history
         representation = graph_embedding(policy, kg, current_state, current_history,
                                          config, device)
         sampled = policy.sample(representation, current_state, seed=episode_seed + turn)
         next_state, reward, _done, info = simulator.step(
             sampled["action"], sampled["response"], target_concept_id=target)
+        if progress_callback:
+            progress_callback(turn + 1, "complete")
         sampled.update({"reward": float(reward),
                         "done": turn == config["ppo"]["episode_steps"] - 1,
                         "info": info})

@@ -33,6 +33,30 @@ def build_gat(config, device, checkpoint_path):
     return gat
 
 
+def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
+    """Persist the latest completed PPO episode and cumulative metrics."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    checkpoint_path = output_dir / "ppo_policy.pt"
+    temporary_checkpoint = output_dir / "ppo_policy.pt.tmp"
+    torch.save({"projection": policy.projection.state_dict(),
+                "value_head": policy.value_head.state_dict(),
+                "completed_episodes": episode,
+                "config": config}, temporary_checkpoint)
+    temporary_checkpoint.replace(checkpoint_path)
+
+    metrics_path = output_dir / "metrics.json"
+    temporary_metrics = output_dir / "metrics.json.tmp"
+    temporary_metrics.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    temporary_metrics.replace(metrics_path)
+
+    qwen_out = output_dir / "qwen_lora"
+    qwen_out.mkdir(parents=True, exist_ok=True)
+    policy.qwen.save_pretrained(qwen_out)
+    tokenizer.save_pretrained(qwen_out)
+
+
 def choose_start(groups, allowed_learners, rng, config, kg):
     candidates = [learner for learner in allowed_learners if groups.get(learner)]
     if not candidates:
@@ -124,20 +148,13 @@ def main():
             "updates": episode_metrics,
             "transitions": logs,
         })
+        save_progress(output_dir, episode + 1, metrics, policy, tokenizer, config)
+        print(f"Saved checkpoint and cumulative metrics after episode {episode + 1}.", flush=True)
         print(f"Episode {episode + 1}/{ppo_cfg['episodes']} complete; "
               f"reward={metrics[-1]['total_reward']:.4f}; "
               f"elapsed={time.perf_counter() - episode_started:.1f}s", flush=True)
 
-    print("All episodes complete; saving PPO policy, Qwen adapter, and metrics...", flush=True)
-    torch.save({"projection": policy.projection.state_dict(),
-                "value_head": policy.value_head.state_dict(),
-                "config": config}, output_dir / "ppo_policy.pt")
-    qwen_out = output_dir / "qwen_lora"
-    qwen_out.mkdir(parents=True, exist_ok=True)
-    qwen.save_pretrained(qwen_out)
-    tokenizer.save_pretrained(qwen_out)
-    (output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-    print(f"Saved PPO policy to {output_dir}")
+    print(f"All episodes complete. Latest PPO results are saved in {output_dir}")
 
 
 if __name__ == "__main__":

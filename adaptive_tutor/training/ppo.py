@@ -91,10 +91,27 @@ def ppo_update(policy, optimizer, transitions, advantages, returns, clip_range=0
     # Dropout must be disabled so the rollout and PPO recomputation use the same policy.
     policy.qwen.eval()
     optimizer.zero_grad(set_to_none=True)
-    loss, metrics = ppo_loss(policy, transitions, advantages, returns, clip_range,
-                             value_coefficient, entropy_coefficient, kl_coefficient)
-    loss.backward()
+
+    if not transitions:
+        raise ValueError("PPO update requires at least one transition")
+    if not (len(transitions) == len(advantages) == len(returns)):
+        raise ValueError("Transitions, advantages, and returns must have equal lengths")
+
+    # Backpropagate each transition immediately. This accumulates the same
+    # mean-loss gradients as a single episode-wide backward pass, while freeing
+    # each Qwen activation graph before building the next one.
+    metric_sums = {}
+    transition_scale = 1.0 / len(transitions)
+    for transition, advantage, target_return in zip(transitions, advantages, returns):
+        loss, transition_metrics = ppo_loss(
+            policy, [transition], [advantage], [target_return], clip_range,
+            value_coefficient, entropy_coefficient, kl_coefficient)
+        (loss * transition_scale).backward()
+        metric_sums["loss"] = metric_sums.get("loss", 0.0) + loss.detach() * transition_scale
+        for key, value in transition_metrics.items():
+            metric_sums[key] = metric_sums.get(key, 0.0) + value / len(transitions)
+        del loss, transition_metrics
+
     torch.nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad], max_grad_norm)
     optimizer.step()
-    metrics["loss"] = loss.detach()
-    return metrics
+    return metric_sums

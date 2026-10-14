@@ -158,6 +158,10 @@ def main():
     random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cuda":
+        print(f"Using CUDA: {torch.cuda.get_device_name(device)}", flush=True)
+    else:
+        print("Using CPU (CUDA is unavailable to PyTorch)", flush=True)
     checkpoint_path = root / config["training"]["output_dir"] / "gat_checkpoint.pt"
     if not checkpoint_path.exists():
         raise FileNotFoundError(f"Missing {checkpoint_path}; run `python scripts/train.py` first")

@@ -65,7 +65,7 @@ def collect_group(policy, simulator, kg, state, history, config, device,
     group = []
     for index in range(group_size):
         if progress:
-            progress(index + 1, group_size)
+            progress(index + 1, group_size, "generating")
         sampled = policy.sample(representation, state, seed=seed + index)
         # Reset each candidate to the same state and simulator RNG so score
         # differences arise from the selected response/action, not RNG drift.
@@ -75,6 +75,8 @@ def collect_group(policy, simulator, kg, state, history, config, device,
         sampled["reward"] = float(reward)
         sampled["info"] = info
         group.append(sampled)
+        if progress:
+            progress(index + 1, group_size, "complete")
     rewards = torch.tensor([item["reward"] for item in group], dtype=torch.float32)
     advantages = (rewards - rewards.mean()) / rewards.std(unbiased=False).clamp_min(1e-8)
     for item, advantage in zip(group, advantages.tolist()):
@@ -200,12 +202,27 @@ def main():
 
     for episode in range(cfg["episodes"]):
         started = time.perf_counter()
+        print(f"Episode {episode + 1}/{cfg['episodes']}: choosing learner state...", flush=True)
         state, history = choose_start(groups, train_learners, rng, config, kg)
+        print(f"Episode {episode + 1}/{cfg['episodes']}: sampling {cfg['group_size']} candidates...",
+              flush=True)
+
+        def report_candidate(candidate, total, status):
+            print(f"Episode {episode + 1}/{cfg['episodes']}: "
+                  f"candidate {candidate}/{total} {status}.", flush=True)
+
         group = collect_group(policy, simulator, kg, state, history, config, device,
-                              int(cfg["group_size"]), cfg["seed"] + episode * int(cfg["group_size"]))
-        updates = [update_group(policy, optimizer, group, cfg["clip_range"],
-                                cfg.get("kl_coefficient", 0.02), cfg["max_grad_norm"])
-                   for _ in range(int(cfg["updates_per_group"]))]
+                              int(cfg["group_size"]), cfg["seed"] + episode * int(cfg["group_size"]),
+                              progress=report_candidate)
+        print(f"Episode {episode + 1}/{cfg['episodes']}: group rollout complete; "
+              f"running {cfg['updates_per_group']} GRPO updates...", flush=True)
+        updates = []
+        for update_index in range(int(cfg["updates_per_group"])):
+            print(f"Episode {episode + 1}/{cfg['episodes']}: "
+                  f"GRPO update {update_index + 1}/{cfg['updates_per_group']}...", flush=True)
+            updates.append(update_group(
+                policy, optimizer, group, cfg["clip_range"],
+                cfg.get("kl_coefficient", 0.02), cfg["max_grad_norm"]))
         record = {"episode": episode + 1, "state": state,
                   "rewards": [x["reward"] for x in group],
                   "advantages": [x["advantage"] for x in group],

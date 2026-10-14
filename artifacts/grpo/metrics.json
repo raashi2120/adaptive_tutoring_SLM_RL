@@ -1,0 +1,2197 @@
+[
+  {
+    "episode": 1,
+    "state": {
+      "learner_id": "learner_014",
+      "interaction_order": 4,
+      "current_problem_id": "modules_q4",
+      "current_concept_id": "modules",
+      "current_skill_id": "modules_packages",
+      "problem_difficulty": 3,
+      "question_type": "application",
+      "current_mastery": 0.2202,
+      "prerequisite_mastery": {
+        "python_syntax": 0.0
+      },
+      "recent_accuracy": 0.5,
+      "recent_response_times": [
+        59.0,
+        64.5,
+        50.3,
+        65.7
+      ],
+      "average_response_time": 59.875,
+      "attempts_on_concept": 4,
+      "learning_trend": "declining",
+      "learning_trend_delta": -0.6666666666666667,
+      "recent_interactions": [
+        {
+          "problem_id": "modules_q1",
+          "concept_id": "modules",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q5",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q2",
+          "concept_id": "modules",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q4",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 3
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "python_syntax"
+        ],
+        "skill_id": "modules_packages"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 65.7,
+        "attempt_number": 4
+      },
+      "history_length": 4
+    },
+    "rewards": [
+      0.023393999999999998,
+      0.023393999999999998,
+      0.023393999999999998,
+      0.023393999999999998
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Quiz",
+        "response": "Hello! I noticed that you're currently at a 22% mastery on understanding modules as part of the concept of modules and packages. Let's try a practice problem to reinforce your knowledge. Please review the following example: A module is",
+        "info": {
+          "mastery_before": 0.2202,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6319054630236636,
+          "quiz_outcome": 0,
+          "mastery_after": 0.243594,
+          "reward": 0.023393999999999998,
+          "response": "Hello! I noticed that you're currently at a 22% mastery on understanding modules as part of the concept of modules and packages. Let's try a practice problem to reinforce your knowledge. Please review the following example: A module is",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "Hi there! It looks like you're having some trouble with modules. Let's go through a simple example together. Imagine you have 5 modules, and each one is like a chapter in your learning path. The modules come in packages to",
+        "info": {
+          "mastery_before": 0.2202,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6319054630236636,
+          "quiz_outcome": 0,
+          "mastery_after": 0.243594,
+          "reward": 0.023393999999999998,
+          "response": "Hi there! It looks like you're having some trouble with modules. Let's go through a simple example together. Imagine you have 5 modules, and each one is like a chapter in your learning path. The modules come in packages to",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "I see you're having trouble understanding modules and how they're different from packages. Let's break it down together. A module is an independent unit of code in a computer program, while a package is typically a group of related modules. Try",
+        "info": {
+          "mastery_before": 0.2202,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6319054630236636,
+          "quiz_outcome": 0,
+          "mastery_after": 0.243594,
+          "reward": 0.023393999999999998,
+          "response": "I see you're having trouble understanding modules and how they're different from packages. Let's break it down together. A module is an independent unit of code in a computer program, while a package is typically a group of related modules. Try",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "I see that you're in the early stages of learning about modules and packages. It seems that you have some understanding, but you could use more practice to improve your mastery. Let's move on to practicing questions related to modules in the upcoming",
+        "info": {
+          "mastery_before": 0.2202,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6319054630236636,
+          "quiz_outcome": 0,
+          "mastery_after": 0.243594,
+          "reward": 0.023393999999999998,
+          "response": "I see that you're in the early stages of learning about modules and packages. It seems that you have some understanding, but you could use more practice to improve your mastery. Let's move on to practicing questions related to modules in the upcoming",
+          "target_concept_id": "modules"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0,
+        "reference_kl": 0.0,
+        "mean_reward": 0.023393999999999998,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 7.793307304382324e-06,
+        "reference_kl": 0.00038909912109375,
+        "mean_reward": 0.023393999999999998,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 2,
+    "state": {
+      "learner_id": "learner_027",
+      "interaction_order": 48,
+      "current_problem_id": "dictionaries_q2",
+      "current_concept_id": "dictionaries",
+      "current_skill_id": "data_structures",
+      "problem_difficulty": 2,
+      "question_type": "trace",
+      "current_mastery": 0.3142,
+      "prerequisite_mastery": {
+        "data_types": 0.3494
+      },
+      "recent_accuracy": 0.6,
+      "recent_response_times": [
+        47.5,
+        63.2,
+        74.6,
+        77.2,
+        76.8
+      ],
+      "average_response_time": 67.86,
+      "attempts_on_concept": 3,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "input_output_q3",
+          "concept_id": "input_output",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "sets_q5",
+          "concept_id": "sets",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "type_conversion_q3",
+          "concept_id": "type_conversion",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q3",
+          "concept_id": "modules",
+          "correctness": 1,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "dictionaries_q2",
+          "concept_id": "dictionaries",
+          "correctness": 0,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "data_types"
+        ],
+        "skill_id": "data_structures"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 76.8,
+        "attempt_number": 3
+      },
+      "history_length": 48
+    },
+    "rewards": [
+      0.024002999999999997,
+      0.01714500000000002,
+      0.02057399999999998,
+      0.01714500000000002
+    ],
+    "advantages": [
+      1.507556676864624,
+      -0.9045341610908508,
+      0.3015109598636627,
+      -0.9045341610908508
+    ],
+    "candidates": [
+      {
+        "action": "Practice",
+        "response": "To improve your understanding of dictionaries, I recommend practicing with a variety of tasks that involve creating, accessing, and manipulating dictionary data structures. This will help reinforce your knowledge and build confidence in using dictionaries as efficient data storage tools. Additionally, try",
+        "info": {
+          "mastery_before": 0.3142,
+          "action": "Practice",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6960165119895595,
+          "quiz_outcome": 0,
+          "mastery_after": 0.338203,
+          "reward": 0.024002999999999997,
+          "response": "To improve your understanding of dictionaries, I recommend practicing with a variety of tasks that involve creating, accessing, and manipulating dictionary data structures. This will help reinforce your knowledge and build confidence in using dictionaries as efficient data storage tools. Additionally, try",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "When working with dictionaries, remember that they are used to store key-value pairs. Each key must be unique, and the values can be of any data type. Dictionaries are versatile and can store large amounts of data efficiently, making them useful",
+        "info": {
+          "mastery_before": 0.3142,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6521265785904069,
+          "quiz_outcome": 0,
+          "mastery_after": 0.331345,
+          "reward": 0.01714500000000002,
+          "response": "When working with dictionaries, remember that they are used to store key-value pairs. Each key must be unique, and the values can be of any data type. Dictionaries are versatile and can store large amounts of data efficiently, making them useful",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It seems you have not yet mastered dictionaries in data structures. A dictionary, or hash table, stores key-value pairs and allows quick lookups and lookbehinds using the keys. To improve your understanding, let's practice looking up values based",
+        "info": {
+          "mastery_before": 0.3142,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.674454065441978,
+          "quiz_outcome": 0,
+          "mastery_after": 0.33477399999999996,
+          "reward": 0.02057399999999998,
+          "response": "It seems you have not yet mastered dictionaries in data structures. A dictionary, or hash table, stores key-value pairs and allows quick lookups and lookbehinds using the keys. To improve your understanding, let's practice looking up values based",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "I understand that you are struggling with dictionaries. A dictionary is a data structure that allows you to store key-value pairs. Each key is unique, and you can access the corresponding value by using the key. For example, in a dictionary called",
+        "info": {
+          "mastery_before": 0.3142,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6521265785904069,
+          "quiz_outcome": 0,
+          "mastery_after": 0.331345,
+          "reward": 0.01714500000000002,
+          "response": "I understand that you are struggling with dictionaries. A dictionary is a data structure that allows you to store key-value pairs. Each key is unique, and you can access the corresponding value by using the key. For example, in a dictionary called",
+          "target_concept_id": "dictionaries"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": -0.0078125,
+        "reference_kl": 0.0094451904296875,
+        "mean_reward": 0.019716750000000005,
+        "reward_std": 0.0028431767132133245
+      },
+      {
+        "loss": -0.078125,
+        "reference_kl": 0.0122528076171875,
+        "mean_reward": 0.019716750000000005,
+        "reward_std": 0.0028431767132133245
+      }
+    ]
+  },
+  {
+    "episode": 3,
+    "state": {
+      "learner_id": "learner_056",
+      "interaction_order": 16,
+      "current_problem_id": "data_types_q5",
+      "current_concept_id": "data_types",
+      "current_skill_id": "python_fundamentals",
+      "problem_difficulty": 1,
+      "question_type": "challenge",
+      "current_mastery": 0.2406,
+      "prerequisite_mastery": {
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.6,
+      "recent_response_times": [
+        58.3,
+        82.3,
+        50.4,
+        75.9,
+        34.0
+      ],
+      "average_response_time": 60.17999999999999,
+      "attempts_on_concept": 3,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "function_definition_q1",
+          "concept_id": "function_definition",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_definition_q5",
+          "concept_id": "function_definition",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q4",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q5",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 1
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "variables"
+        ],
+        "skill_id": "python_fundamentals"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 34.0,
+        "attempt_number": 3
+      },
+      "history_length": 16
+    },
+    "rewards": [
+      0.09112800000000001,
+      0.07594000000000004,
+      0.09112800000000001,
+      0.09112800000000001
+    ],
+    "advantages": [
+      0.5773505568504333,
+      -1.7320505380630493,
+      0.5773505568504333,
+      0.5773505568504333
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "I see you're struggling with data types. Let's break down some common types in Python, like integers, floats, strings, lists, dictionaries, and tuples. Understanding these helps you work with data more effectively in your Python code. For",
+        "info": {
+          "mastery_before": 0.2406,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.641343479552013,
+          "quiz_outcome": 1,
+          "mastery_after": 0.331728,
+          "reward": 0.09112800000000001,
+          "response": "I see you're struggling with data types. Let's break down some common types in Python, like integers, floats, strings, lists, dictionaries, and tuples. Understanding these helps you work with data more effectively in your Python code. For",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "I noticed that you're having trouble with data types in Python. Let's break it down together. When working with data, it's important to understand the different types available. Can you remind me what these types are? And do you recall",
+        "info": {
+          "mastery_before": 0.2406,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6180311972280942,
+          "quiz_outcome": 1,
+          "mastery_after": 0.31654000000000004,
+          "reward": 0.07594000000000004,
+          "response": "I noticed that you're having trouble with data types in Python. Let's break it down together. When working with data, it's important to understand the different types available. Can you remind me what these types are? And do you recall",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It appears you may be having difficulty with understanding data types in Python. Let's break down how Python handles different data types:\n\n1. Numbers (integers, floats)\n2. Strings\n3. Booleans\n4. Lists\n5",
+        "info": {
+          "mastery_before": 0.2406,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.641343479552013,
+          "quiz_outcome": 1,
+          "mastery_after": 0.331728,
+          "reward": 0.09112800000000001,
+          "response": "It appears you may be having difficulty with understanding data types in Python. Let's break down how Python handles different data types:\n\n1. Numbers (integers, floats)\n2. Strings\n3. Booleans\n4. Lists\n5",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "When working with data types in Python, it's important to understand the difference between integers, floats, strings, booleans, and lists. For example, if you want to store a series of names in a program, you would use a",
+        "info": {
+          "mastery_before": 0.2406,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.641343479552013,
+          "quiz_outcome": 1,
+          "mastery_after": 0.331728,
+          "reward": 0.09112800000000001,
+          "response": "When working with data types in Python, it's important to understand the difference between integers, floats, strings, booleans, and lists. For example, if you want to store a series of names in a program, you would use a",
+          "target_concept_id": "data_types"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.001953125,
+        "reference_kl": 0.006072998046875,
+        "mean_reward": 0.08733100000000002,
+        "reward_std": 0.006576597224920988
+      },
+      {
+        "loss": -0.171875,
+        "reference_kl": 0.014251708984375,
+        "mean_reward": 0.08733100000000002,
+        "reward_std": 0.006576597224920988
+      }
+    ]
+  },
+  {
+    "episode": 4,
+    "state": {
+      "learner_id": "learner_026",
+      "interaction_order": 5,
+      "current_problem_id": "modules_q1",
+      "current_concept_id": "modules",
+      "current_skill_id": "modules_packages",
+      "problem_difficulty": 2,
+      "question_type": "conceptual",
+      "current_mastery": 0.2207,
+      "prerequisite_mastery": {
+        "python_syntax": 0.0
+      },
+      "recent_accuracy": 0.6,
+      "recent_response_times": [
+        53.9,
+        77.7,
+        49.7,
+        48.4,
+        61.3
+      ],
+      "average_response_time": 58.2,
+      "attempts_on_concept": 1,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "syntax_errors_q3",
+          "concept_id": "syntax_errors",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "syntax_errors_q4",
+          "concept_id": "syntax_errors",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "syntax_errors_q2",
+          "concept_id": "syntax_errors",
+          "correctness": 1,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "syntax_errors_q1",
+          "concept_id": "syntax_errors",
+          "correctness": 1,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "modules_q1",
+          "concept_id": "modules",
+          "correctness": 1,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "python_syntax"
+        ],
+        "skill_id": "modules_packages"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 61.3,
+        "attempt_number": 1
+      },
+      "history_length": 5
+    },
+    "rewards": [
+      0.02337900000000001,
+      0.019482500000000014,
+      0.019482500000000014,
+      0.02337900000000001
+    ],
+    "advantages": [
+      1.0000004768371582,
+      -0.9999995231628418,
+      -0.9999995231628418,
+      1.0000004768371582
+    ],
+    "candidates": [
+      {
+        "action": "Quiz",
+        "response": "I see you're confused about modules and packages. Let's start with a quick quiz to review what we've learned so far. What do you think a module is in programming?",
+        "info": {
+          "mastery_before": 0.2207,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6321380332758203,
+          "quiz_outcome": 0,
+          "mastery_after": 0.24407900000000002,
+          "reward": 0.02337900000000001,
+          "response": "I see you're confused about modules and packages. Let's start with a quick quiz to review what we've learned so far. What do you think a module is in programming?",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "When working with modules and packages, it's important to understand that a module is a single file that contains code, while a package is a directory that contains multiple files, including modules. Think of modules as smaller, self-contained chunks of code",
+        "info": {
+          "mastery_before": 0.2207,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6085925721147912,
+          "quiz_outcome": 0,
+          "mastery_after": 0.24018250000000002,
+          "reward": 0.019482500000000014,
+          "response": "When working with modules and packages, it's important to understand that a module is a single file that contains code, while a package is a directory that contains multiple files, including modules. Think of modules as smaller, self-contained chunks of code",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "I see you're working on understanding modules. Let's break it down into a simple example first. Imagine we have a package called \"math\" in Python. It contains different functions. For instance, let's look at the \"math.sqrt",
+        "info": {
+          "mastery_before": 0.2207,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6085925721147912,
+          "quiz_outcome": 0,
+          "mastery_after": 0.24018250000000002,
+          "reward": 0.019482500000000014,
+          "response": "I see you're working on understanding modules. Let's break it down into a simple example first. Imagine we have a package called \"math\" in Python. It contains different functions. For instance, let's look at the \"math.sqrt",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It looks like you've made some good progress on understanding modules and packages (concept 17). However, you've only gotten correct on learning 2 out of 4 questions. Let's look at a more recent problem for you to",
+        "info": {
+          "mastery_before": 0.2207,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6321380332758203,
+          "quiz_outcome": 0,
+          "mastery_after": 0.24407900000000002,
+          "reward": 0.02337900000000001,
+          "response": "It looks like you've made some good progress on understanding modules and packages (concept 17). However, you've only gotten correct on learning 2 out of 4 questions. Let's look at a more recent problem for you to",
+          "target_concept_id": "modules"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0,
+        "reference_kl": 0.00167083740234375,
+        "mean_reward": 0.021430750000000012,
+        "reward_std": 0.001948249526321888
+      },
+      {
+        "loss": -0.1171875,
+        "reference_kl": 0.005615234375,
+        "mean_reward": 0.021430750000000012,
+        "reward_std": 0.001948249526321888
+      }
+    ]
+  },
+  {
+    "episode": 5,
+    "state": {
+      "learner_id": "learner_125",
+      "interaction_order": 7,
+      "current_problem_id": "data_types_q2",
+      "current_concept_id": "data_types",
+      "current_skill_id": "python_fundamentals",
+      "problem_difficulty": 1,
+      "question_type": "trace",
+      "current_mastery": 0.5218,
+      "prerequisite_mastery": {
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.8,
+      "recent_response_times": [
+        52.9,
+        36.5,
+        30.4,
+        47.7,
+        13.3
+      ],
+      "average_response_time": 36.160000000000004,
+      "attempts_on_concept": 3,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "function_definition_q2",
+          "concept_id": "function_definition",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_definition_q4",
+          "concept_id": "function_definition",
+          "correctness": 0,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q4",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q2",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 1
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "variables"
+        ],
+        "skill_id": "python_fundamentals"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 13.3,
+        "attempt_number": 3
+      },
+      "history_length": 7
+    },
+    "rewards": [
+      0.05738399999999999,
+      0.05738399999999999,
+      0.047819999999999974,
+      0.05738399999999999
+    ],
+    "advantages": [
+      0.5773502588272095,
+      0.5773502588272095,
+      -1.7320506572723389,
+      0.5773502588272095
+    ],
+    "candidates": [
+      {
+        "action": "Quiz",
+        "response": "When dealing with Python, it's important to understand the different data types. Data types in Python include integers, floats, strings, and booleans. For example, an integer is a whole number without a decimal point (e.g.,",
+        "info": {
+          "mastery_before": 0.5218,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7583399900511701,
+          "quiz_outcome": 1,
+          "mastery_after": 0.579184,
+          "reward": 0.05738399999999999,
+          "response": "When dealing with Python, it's important to understand the different data types. Data types in Python include integers, floats, strings, and booleans. For example, an integer is a whole number without a decimal point (e.g.,",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "Hello! I noticed you've been working on understanding Python fundamentals, specifically data types. Since your recent interactions show you've gotten the most out of learning data types (concepts Q3, Q4, and Q2), I'll now",
+        "info": {
+          "mastery_before": 0.5218,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7583399900511701,
+          "quiz_outcome": 1,
+          "mastery_after": 0.579184,
+          "reward": 0.05738399999999999,
+          "response": "Hello! I noticed you've been working on understanding Python fundamentals, specifically data types. Since your recent interactions show you've gotten the most out of learning data types (concepts Q3, Q4, and Q2), I'll now",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "When working with data types in Python, it's important to understand that they refer to the classification of values or variables. Python supports several data types including integers, floats, strings, lists, tuples, dictionaries, and booleans. Each data",
+        "info": {
+          "mastery_before": 0.5218,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7395440309989607,
+          "quiz_outcome": 1,
+          "mastery_after": 0.56962,
+          "reward": 0.047819999999999974,
+          "response": "When working with data types in Python, it's important to understand that they refer to the classification of values or variables. Python supports several data types including integers, floats, strings, lists, tuples, dictionaries, and booleans. Each data",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "I see that you're struggling with data types in Python. Let's review some key concepts together. What specific data type are you having trouble understanding or working with?",
+        "info": {
+          "mastery_before": 0.5218,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7583399900511701,
+          "quiz_outcome": 1,
+          "mastery_after": 0.579184,
+          "reward": 0.05738399999999999,
+          "response": "I see that you're struggling with data types in Python. Let's review some key concepts together. What specific data type are you having trouble understanding or working with?",
+          "target_concept_id": "data_types"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0,
+        "reference_kl": 0.0836181640625,
+        "mean_reward": 0.054992999999999986,
+        "reward_std": 0.00414133258163929
+      },
+      {
+        "loss": 0.185546875,
+        "reference_kl": 0.065185546875,
+        "mean_reward": 0.054992999999999986,
+        "reward_std": 0.00414133258163929
+      }
+    ]
+  },
+  {
+    "episode": 6,
+    "state": {
+      "learner_id": "learner_116",
+      "interaction_order": 24,
+      "current_problem_id": "dictionaries_q5",
+      "current_concept_id": "dictionaries",
+      "current_skill_id": "data_structures",
+      "problem_difficulty": 2,
+      "question_type": "challenge",
+      "current_mastery": 0.1107,
+      "prerequisite_mastery": {
+        "data_types": 0.3347
+      },
+      "recent_accuracy": 0.2,
+      "recent_response_times": [
+        89.0,
+        71.2,
+        60.6,
+        33.1,
+        70.0
+      ],
+      "average_response_time": 64.78,
+      "attempts_on_concept": 5,
+      "learning_trend": "stable",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "list_indexing_q3",
+          "concept_id": "list_indexing",
+          "correctness": 0,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "list_indexing_q4",
+          "concept_id": "list_indexing",
+          "correctness": 0,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "data_types_q4",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "input_output_q4",
+          "concept_id": "input_output",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "dictionaries_q5",
+          "concept_id": "dictionaries",
+          "correctness": 0,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "data_types"
+        ],
+        "skill_id": "data_structures"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 70.0,
+        "attempt_number": 5
+      },
+      "history_length": 24
+    },
+    "rewards": [
+      0.026678999999999994,
+      0.026678999999999994,
+      0.022232500000000002,
+      0.026678999999999994
+    ],
+    "advantages": [
+      0.5773502588272095,
+      0.5773502588272095,
+      -1.7320507764816284,
+      0.5773502588272095
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "When working with dictionaries, it's important to understand that a dictionary is a collection of key-value pairs. Each key is unique, and it's used to access the corresponding value. Make sure you're using the keys correctly when accessing dictionary values",
+        "info": {
+          "mastery_before": 0.1107,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.5796654049348918,
+          "quiz_outcome": 0,
+          "mastery_after": 0.137379,
+          "reward": 0.026678999999999994,
+          "response": "When working with dictionaries, it's important to understand that a dictionary is a collection of key-value pairs. Each key is unique, and it's used to access the corresponding value. Make sure you're using the keys correctly when accessing dictionary values",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "When working with dictionaries, it's important to understand how to use them effectively. Think of a dictionary as a collection of key-value pairs. Keys are unique, and they are used to look up values. Dictionaries are used to store data",
+        "info": {
+          "mastery_before": 0.1107,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.5796654049348918,
+          "quiz_outcome": 0,
+          "mastery_after": 0.137379,
+          "reward": 0.026678999999999994,
+          "response": "When working with dictionaries, it's important to understand how to use them effectively. Think of a dictionary as a collection of key-value pairs. Keys are unique, and they are used to look up values. Dictionaries are used to store data",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "I see you're struggling with dictionaries. A dictionary, or hash table, is a data structure that allows you to store and retrieve data quickly using keys. Have you ever used a dictionary to store names and their corresponding phone numbers? That's",
+        "info": {
+          "mastery_before": 0.1107,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.5551250074626969,
+          "quiz_outcome": 0,
+          "mastery_after": 0.1329325,
+          "reward": 0.022232500000000002,
+          "response": "I see you're struggling with dictionaries. A dictionary, or hash table, is a data structure that allows you to store and retrieve data quickly using keys. Have you ever used a dictionary to store names and their corresponding phone numbers? That's",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "It seems you're struggling with dictionaries as a data structure. Let's revisit the concept together. A dictionary, also known as an associative array or hash table, is a collection of key-value pairs where each key is unique. Dictionaries provide",
+        "info": {
+          "mastery_before": 0.1107,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.5796654049348918,
+          "quiz_outcome": 0,
+          "mastery_after": 0.137379,
+          "reward": 0.026678999999999994,
+          "response": "It seems you're struggling with dictionaries as a data structure. Let's revisit the concept together. A dictionary, also known as an associative array or hash table, is a collection of key-value pairs where each key is unique. Dictionaries provide",
+          "target_concept_id": "dictionaries"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0,
+        "reference_kl": 0.105712890625,
+        "mean_reward": 0.025567374999999996,
+        "reward_std": 0.0019253905629739165
+      },
+      {
+        "loss": -0.091796875,
+        "reference_kl": 0.1134033203125,
+        "mean_reward": 0.025567374999999996,
+        "reward_std": 0.0019253905629739165
+      }
+    ]
+  },
+  {
+    "episode": 7,
+    "state": {
+      "learner_id": "learner_062",
+      "interaction_order": 6,
+      "current_problem_id": "input_output_q3",
+      "current_concept_id": "input_output",
+      "current_skill_id": "python_fundamentals",
+      "problem_difficulty": 2,
+      "question_type": "debugging",
+      "current_mastery": 0.2492,
+      "prerequisite_mastery": {
+        "data_types": 0.171,
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.6,
+      "recent_response_times": [
+        51.6,
+        57.2,
+        68.1,
+        52.8,
+        36.1
+      ],
+      "average_response_time": 53.160000000000004,
+      "attempts_on_concept": 2,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "data_types_q1",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "data_types_q5",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "input_output_q4",
+          "concept_id": "input_output",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "input_output_q3",
+          "concept_id": "input_output",
+          "correctness": 1,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "data_types",
+          "variables"
+        ],
+        "skill_id": "python_fundamentals"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 36.1,
+        "attempt_number": 2
+      },
+      "history_length": 6
+    },
+    "rewards": [
+      0.09009599999999998,
+      0.09009599999999998,
+      0.09009599999999998,
+      0.09009599999999998
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "We've had some issues with your mastery in \"input_output\" recently, which seems to be a key concept for Python fundamentals. Since we've seen accuracy of 0.6 in the last three questions, let's focus on the input",
+        "info": {
+          "mastery_before": 0.2492,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6452901661902065,
+          "quiz_outcome": 1,
+          "mastery_after": 0.339296,
+          "reward": 0.09009599999999998,
+          "response": "We've had some issues with your mastery in \"input_output\" recently, which seems to be a key concept for Python fundamentals. Since we've seen accuracy of 0.6 in the last three questions, let's focus on the input",
+          "target_concept_id": "input_output"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "When working with input and output in Python, it's crucial to understand how to define functions that take inputs and return outputs. Let's look at an example together to see how this works in practice.\n\nHere's a simple function that takes a",
+        "info": {
+          "mastery_before": 0.2492,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6452901661902065,
+          "quiz_outcome": 1,
+          "mastery_after": 0.339296,
+          "reward": 0.09009599999999998,
+          "response": "When working with input and output in Python, it's crucial to understand how to define functions that take inputs and return outputs. Let's look at an example together to see how this works in practice.\n\nHere's a simple function that takes a",
+          "target_concept_id": "input_output"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "Let's go through the concept of input/output in Python to reinforce your understanding. In Python, input typically comes from the user through functions like `input()`, and output is shown to the user using the `print()` function.\n\nHere's",
+        "info": {
+          "mastery_before": 0.2492,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6452901661902065,
+          "quiz_outcome": 1,
+          "mastery_after": 0.339296,
+          "reward": 0.09009599999999998,
+          "response": "Let's go through the concept of input/output in Python to reinforce your understanding. In Python, input typically comes from the user through functions like `input()`, and output is shown to the user using the `print()` function.\n\nHere's",
+          "target_concept_id": "input_output"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It looks like you've been trying to understand concepts related to input/output in Python, but you're still at a low mastery level (24.92%). Let's tackle the concepts you need help with:\n\n1. Input:",
+        "info": {
+          "mastery_before": 0.2492,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6452901661902065,
+          "quiz_outcome": 1,
+          "mastery_after": 0.339296,
+          "reward": 0.09009599999999998,
+          "response": "It looks like you've been trying to understand concepts related to input/output in Python, but you're still at a low mastery level (24.92%). Let's tackle the concepts you need help with:\n\n1. Input:",
+          "target_concept_id": "input_output"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0013637542724609375,
+        "reference_kl": 0.0682373046875,
+        "mean_reward": 0.09009599999999998,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.0017185211181640625,
+        "reference_kl": 0.0859375,
+        "mean_reward": 0.09009599999999998,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 8,
+    "state": {
+      "learner_id": "learner_009",
+      "interaction_order": 28,
+      "current_problem_id": "function_parameters_q4",
+      "current_concept_id": "function_parameters",
+      "current_skill_id": "functions",
+      "problem_difficulty": 3,
+      "question_type": "application",
+      "current_mastery": 0.1694,
+      "prerequisite_mastery": {
+        "function_definition": 0.2934
+      },
+      "recent_accuracy": 0.0,
+      "recent_response_times": [
+        56.0,
+        48.7,
+        27.2,
+        74.7,
+        78.8
+      ],
+      "average_response_time": 57.08,
+      "attempts_on_concept": 4,
+      "learning_trend": "stable",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "standard_library_q4",
+          "concept_id": "standard_library",
+          "correctness": 0,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "function_parameters_q5",
+          "concept_id": "function_parameters",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_parameters_q1",
+          "concept_id": "function_parameters",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_parameters_q2",
+          "concept_id": "function_parameters",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_parameters_q4",
+          "concept_id": "function_parameters",
+          "correctness": 0,
+          "difficulty": 3
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "function_definition"
+        ],
+        "skill_id": "functions"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 78.8,
+        "attempt_number": 4
+      },
+      "history_length": 28
+    },
+    "rewards": [
+      0.024917999999999996,
+      0.024917999999999996,
+      0.020765000000000006,
+      0.024917999999999996
+    ],
+    "advantages": [
+      0.5773500204086304,
+      0.5773500204086304,
+      -1.732051134109497,
+      0.5773500204086304
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "Hi there! It looks like your current mastery level is 16.94%, which indicates that you might need more practice with function parameters. Let's go through a simple example together. What is the function `f(x, y",
+        "info": {
+          "mastery_before": 0.1694,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6079730576511129,
+          "quiz_outcome": 0,
+          "mastery_after": 0.194318,
+          "reward": 0.024917999999999996,
+          "response": "Hi there! It looks like your current mastery level is 16.94%, which indicates that you might need more practice with function parameters. Let's go through a simple example together. What is the function `f(x, y",
+          "target_concept_id": "function_parameters"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "To improve your understanding of function parameters, let's go through a common problem and then break it down step by step. \n\nHere's a problem:\n\"Write a function that takes two parameters: a number `x` and a string `",
+        "info": {
+          "mastery_before": 0.1694,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6079730576511129,
+          "quiz_outcome": 0,
+          "mastery_after": 0.194318,
+          "reward": 0.024917999999999996,
+          "response": "To improve your understanding of function parameters, let's go through a common problem and then break it down step by step. \n\nHere's a problem:\n\"Write a function that takes two parameters: a number `x` and a string `",
+          "target_concept_id": "function_parameters"
+        }
+      },
+      {
+        "action": "Hint",
+        "response": "When working with functions, it's important to understand how parameters affect the output. Parameters in a function are values or expressions that are used to determine the behavior of the function. They can also change how the function is applied or calculated. For",
+        "info": {
+          "mastery_before": 0.1694,
+          "action": "Hint",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.583898999171127,
+          "quiz_outcome": 0,
+          "mastery_after": 0.190165,
+          "reward": 0.020765000000000006,
+          "response": "When working with functions, it's important to understand how parameters affect the output. Parameters in a function are values or expressions that are used to determine the behavior of the function. They can also change how the function is applied or calculated. For",
+          "target_concept_id": "function_parameters"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "I understand that you're working on mastering the concept of function parameters. To help you better, could you tell me what specific part of using function parameters you're struggling with? Are there particular concepts or examples you need clarification on?",
+        "info": {
+          "mastery_before": 0.1694,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6079730576511129,
+          "quiz_outcome": 0,
+          "mastery_after": 0.194318,
+          "reward": 0.024917999999999996,
+          "response": "I understand that you're working on mastering the concept of function parameters. To help you better, could you tell me what specific part of using function parameters you're struggling with? Are there particular concepts or examples you need clarification on?",
+          "target_concept_id": "function_parameters"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0078125,
+        "reference_kl": 0.51953125,
+        "mean_reward": 0.023879749999999998,
+        "reward_std": 0.001798301818780601
+      },
+      {
+        "loss": -0.09765625,
+        "reference_kl": 0.5380859375,
+        "mean_reward": 0.023879749999999998,
+        "reward_std": 0.001798301818780601
+      }
+    ]
+  },
+  {
+    "episode": 9,
+    "state": {
+      "learner_id": "learner_037",
+      "interaction_order": 2,
+      "current_problem_id": "data_types_q3",
+      "current_concept_id": "data_types",
+      "current_skill_id": "python_fundamentals",
+      "problem_difficulty": 2,
+      "question_type": "debugging",
+      "current_mastery": 0.2893,
+      "prerequisite_mastery": {
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.5,
+      "recent_response_times": [
+        39.8,
+        32.3
+      ],
+      "average_response_time": 36.05,
+      "attempts_on_concept": 2,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "data_types_q4",
+          "concept_id": "data_types",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "variables"
+        ],
+        "skill_id": "python_fundamentals"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 32.3,
+        "attempt_number": 2
+      },
+      "history_length": 2
+    },
+    "rewards": [
+      0.02132099999999998,
+      0.02132099999999998,
+      0.02132099999999998,
+      0.02132099999999998
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "I see you're working on Python fundamentals, specifically data types. To help you better, could you provide more details about the specific concept you're struggling with? I'd like to give you more targeted feedback and examples to improve your understanding.",
+        "info": {
+          "mastery_before": 0.2893,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6634261603166572,
+          "quiz_outcome": 0,
+          "mastery_after": 0.310621,
+          "reward": 0.02132099999999998,
+          "response": "I see you're working on Python fundamentals, specifically data types. To help you better, could you provide more details about the specific concept you're struggling with? I'd like to give you more targeted feedback and examples to improve your understanding.",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "Hello! For understanding data types in Python, it's important to remember that Python uses integers, floats, strings, and booleans to represent different data types. Integers are whole numbers without a decimal point, floats are numbers with decimal points",
+        "info": {
+          "mastery_before": 0.2893,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6634261603166572,
+          "quiz_outcome": 0,
+          "mastery_after": 0.310621,
+          "reward": 0.02132099999999998,
+          "response": "Hello! For understanding data types in Python, it's important to remember that Python uses integers, floats, strings, and booleans to represent different data types. Integers are whole numbers without a decimal point, floats are numbers with decimal points",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "To improve your understanding of data types in Python, let's practice with some basic data types like integers, floats, strings, and booleans. We can also look at an example of converting between types and creating lists. This will help reinforce",
+        "info": {
+          "mastery_before": 0.2893,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6634261603166572,
+          "quiz_outcome": 0,
+          "mastery_after": 0.310621,
+          "reward": 0.02132099999999998,
+          "response": "To improve your understanding of data types in Python, let's practice with some basic data types like integers, floats, strings, and booleans. We can also look at an example of converting between types and creating lists. This will help reinforce",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "In Python, data types are the categories into which data values are classified. Understanding the different data types is crucial for writing effective code. Common data types in Python include integers, float (for decimal numbers), strings, and booleans. Let",
+        "info": {
+          "mastery_before": 0.2893,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6634261603166572,
+          "quiz_outcome": 0,
+          "mastery_after": 0.310621,
+          "reward": 0.02132099999999998,
+          "response": "In Python, data types are the categories into which data values are classified. Understanding the different data types is crucial for writing effective code. Common data types in Python include integers, float (for decimal numbers), strings, and booleans. Let",
+          "target_concept_id": "data_types"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.012725830078125,
+        "reference_kl": 0.6357421875,
+        "mean_reward": 0.02132099999999998,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.0120086669921875,
+        "reference_kl": 0.6005859375,
+        "mean_reward": 0.02132099999999998,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 10,
+    "state": {
+      "learner_id": "learner_066",
+      "interaction_order": 14,
+      "current_problem_id": "function_definition_q5",
+      "current_concept_id": "function_definition",
+      "current_skill_id": "functions",
+      "problem_difficulty": 2,
+      "question_type": "challenge",
+      "current_mastery": 0.2765,
+      "prerequisite_mastery": {
+        "python_syntax": 0.0,
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.4,
+      "recent_response_times": [
+        58.4,
+        48.9,
+        33.4,
+        45.6,
+        73.0
+      ],
+      "average_response_time": 51.86,
+      "attempts_on_concept": 2,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "type_conversion_q4",
+          "concept_id": "type_conversion",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "type_conversion_q3",
+          "concept_id": "type_conversion",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "type_conversion_q5",
+          "concept_id": "type_conversion",
+          "correctness": 0,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "function_definition_q1",
+          "concept_id": "function_definition",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "function_definition_q5",
+          "concept_id": "function_definition",
+          "correctness": 0,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "python_syntax",
+          "variables"
+        ],
+        "skill_id": "functions"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 73.0,
+        "attempt_number": 2
+      },
+      "history_length": 14
+    },
+    "rewards": [
+      0.021704999999999974,
+      0.021704999999999974,
+      0.021704999999999974,
+      0.021704999999999974
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "Hello! It looks like you're struggling with understanding the concept of a function definition. A function is a relationship between input and output where each input has exactly one output. Can you provide more details about what you're trying to understand or where",
+        "info": {
+          "mastery_before": 0.2765,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6576861870231604,
+          "quiz_outcome": 0,
+          "mastery_after": 0.298205,
+          "reward": 0.021704999999999974,
+          "response": "Hello! It looks like you're struggling with understanding the concept of a function definition. A function is a relationship between input and output where each input has exactly one output. Can you provide more details about what you're trying to understand or where",
+          "target_concept_id": "function_definition"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "I see you're struggling with function definitions. Let's break down what a function is. A function is a rule that assigns to each input exactly one output. Think of it like a machine that takes an input, performs a specific operation,",
+        "info": {
+          "mastery_before": 0.2765,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6576861870231604,
+          "quiz_outcome": 0,
+          "mastery_after": 0.298205,
+          "reward": 0.021704999999999974,
+          "response": "I see you're struggling with function definitions. Let's break down what a function is. A function is a rule that assigns to each input exactly one output. Think of it like a machine that takes an input, performs a specific operation,",
+          "target_concept_id": "function_definition"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "It looks like you need help with understanding function definitions. A function is a set of instructions that takes one or more inputs (called arguments or parameters) and returns an output. Functions are used to perform calculations, manipulate data, and make decisions",
+        "info": {
+          "mastery_before": 0.2765,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6576861870231604,
+          "quiz_outcome": 0,
+          "mastery_after": 0.298205,
+          "reward": 0.021704999999999974,
+          "response": "It looks like you need help with understanding function definitions. A function is a set of instructions that takes one or more inputs (called arguments or parameters) and returns an output. Functions are used to perform calculations, manipulate data, and make decisions",
+          "target_concept_id": "function_definition"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "I see you're struggling with function definitions. Let's break it down. A function is a rule that takes an input and gives an output. It's like a recipe for calculating something. To understand function definitions, start by looking at how",
+        "info": {
+          "mastery_before": 0.2765,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6576861870231604,
+          "quiz_outcome": 0,
+          "mastery_after": 0.298205,
+          "reward": 0.021704999999999974,
+          "response": "I see you're struggling with function definitions. Let's break it down. A function is a rule that takes an input and gives an output. It's like a recipe for calculating something. To understand function definitions, start by looking at how",
+          "target_concept_id": "function_definition"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.005523681640625,
+        "reference_kl": 0.2763671875,
+        "mean_reward": 0.021704999999999974,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.00689697265625,
+        "reference_kl": 0.3447265625,
+        "mean_reward": 0.021704999999999974,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 11,
+    "state": {
+      "learner_id": "learner_138",
+      "interaction_order": 2,
+      "current_problem_id": "syntax_errors_q3",
+      "current_concept_id": "syntax_errors",
+      "current_skill_id": "error_handling",
+      "problem_difficulty": 2,
+      "question_type": "debugging",
+      "current_mastery": 0.205,
+      "prerequisite_mastery": {
+        "python_syntax": 0.0
+      },
+      "recent_accuracy": 0.5,
+      "recent_response_times": [
+        36.0,
+        36.1
+      ],
+      "average_response_time": 36.05,
+      "attempts_on_concept": 2,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "syntax_errors_q4",
+          "concept_id": "syntax_errors",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "syntax_errors_q3",
+          "concept_id": "syntax_errors",
+          "correctness": 1,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "python_syntax"
+        ],
+        "skill_id": "error_handling"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 36.1,
+        "attempt_number": 2
+      },
+      "history_length": 2
+    },
+    "rewards": [
+      0.09540000000000001,
+      0.09540000000000001,
+      0.09540000000000001,
+      0.09540000000000001
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Quiz",
+        "response": "I understand that you're working on error handling, specifically with syntax errors. To help you better, let's start by reviewing the syntax errors you've encountered and how they manifest in code. Are you working on a specific problem or making notes",
+        "info": {
+          "mastery_before": 0.205,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6248064744684293,
+          "quiz_outcome": 1,
+          "mastery_after": 0.3004,
+          "reward": 0.09540000000000001,
+          "response": "I understand that you're working on error handling, specifically with syntax errors. To help you better, let's start by reviewing the syntax errors you've encountered and how they manifest in code. Are you working on a specific problem or making notes",
+          "target_concept_id": "syntax_errors"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "When encountering syntax errors, it's important to first identify the specific part of the code causing the issue. Start by running the code through a simple error checker tool to isolate the problematic line. Once you pinpoint the error, carefully read and understand",
+        "info": {
+          "mastery_before": 0.205,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6248064744684293,
+          "quiz_outcome": 1,
+          "mastery_after": 0.3004,
+          "reward": 0.09540000000000001,
+          "response": "When encountering syntax errors, it's important to first identify the specific part of the code causing the issue. Start by running the code through a simple error checker tool to isolate the problematic line. Once you pinpoint the error, carefully read and understand",
+          "target_concept_id": "syntax_errors"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It looks like you may have encountered a syntax error. This often occurs when there's a mistake in the structure of your code, such as missing a closing bracket or not using the correct operators. To fix this, review the syntax of the",
+        "info": {
+          "mastery_before": 0.205,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6248064744684293,
+          "quiz_outcome": 1,
+          "mastery_after": 0.3004,
+          "reward": 0.09540000000000001,
+          "response": "It looks like you may have encountered a syntax error. This often occurs when there's a mistake in the structure of your code, such as missing a closing bracket or not using the correct operators. To fix this, review the syntax of the",
+          "target_concept_id": "syntax_errors"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "When dealing with syntax errors, it's crucial to understand the specific error message you receive. Syntax errors occur when the code doesn't follow the rules of the programming language. To handle this, you should:\n\n1. **Read the Error Message",
+        "info": {
+          "mastery_before": 0.205,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6248064744684293,
+          "quiz_outcome": 1,
+          "mastery_after": 0.3004,
+          "reward": 0.09540000000000001,
+          "response": "When dealing with syntax errors, it's crucial to understand the specific error message you receive. Syntax errors occur when the code doesn't follow the rules of the programming language. To handle this, you should:\n\n1. **Read the Error Message",
+          "target_concept_id": "syntax_errors"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.01080322265625,
+        "reference_kl": 0.5390625,
+        "mean_reward": 0.09540000000000001,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.011962890625,
+        "reference_kl": 0.59765625,
+        "mean_reward": 0.09540000000000001,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 12,
+    "state": {
+      "learner_id": "learner_099",
+      "interaction_order": 7,
+      "current_problem_id": "data_types_q3",
+      "current_concept_id": "data_types",
+      "current_skill_id": "python_fundamentals",
+      "problem_difficulty": 2,
+      "question_type": "debugging",
+      "current_mastery": 0.2137,
+      "prerequisite_mastery": {
+        "variables": 0.0
+      },
+      "recent_accuracy": 0.2,
+      "recent_response_times": [
+        48.4,
+        58.9,
+        53.2,
+        68.6,
+        65.9
+      ],
+      "average_response_time": 59.0,
+      "attempts_on_concept": 1,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "modules_q2",
+          "concept_id": "modules",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q1",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q5",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "modules_q3",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 3
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "variables"
+        ],
+        "skill_id": "python_fundamentals"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 65.9,
+        "attempt_number": 1
+      },
+      "history_length": 7
+    },
+    "rewards": [
+      0.023589,
+      0.023589,
+      0.023589,
+      0.023589
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Quiz",
+        "response": "I see that your mastery of data types in Python is low at 0.2137. This is a bit concerning, as understanding different types of data in programming is crucial for effective problem-solving. Would you like to try a",
+        "info": {
+          "mastery_before": 0.2137,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6288764993676337,
+          "quiz_outcome": 0,
+          "mastery_after": 0.237289,
+          "reward": 0.023589,
+          "response": "I see that your mastery of data types in Python is low at 0.2137. This is a bit concerning, as understanding different types of data in programming is crucial for effective problem-solving. Would you like to try a",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "I understand that you're having trouble with this concept. Let's break it down step by step. First, we need to understand what a data type is and why it's important. Can you tell me what a data type is and how",
+        "info": {
+          "mastery_before": 0.2137,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6288764993676337,
+          "quiz_outcome": 0,
+          "mastery_after": 0.237289,
+          "reward": 0.023589,
+          "response": "I understand that you're having trouble with this concept. Let's break it down step by step. First, we need to understand what a data type is and why it's important. Can you tell me what a data type is and how",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "For data types in Python, it's important to understand that data types determine the type of information that can be stored. Here are some common types:\n\u2022 int (integer)\n\u2022 float (floating-point)\n\u2022 str (string)\n\u2022 bool",
+        "info": {
+          "mastery_before": 0.2137,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6288764993676337,
+          "quiz_outcome": 0,
+          "mastery_after": 0.237289,
+          "reward": 0.023589,
+          "response": "For data types in Python, it's important to understand that data types determine the type of information that can be stored. Here are some common types:\n\u2022 int (integer)\n\u2022 float (floating-point)\n\u2022 str (string)\n\u2022 bool",
+          "target_concept_id": "data_types"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It looks like you've been working on mastering Python fundamentals but haven't covered data types. Let's take a closer look at one of the recently attempted concepts: data types. Since you're struggling with this, it might be helpful to understand",
+        "info": {
+          "mastery_before": 0.2137,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6288764993676337,
+          "quiz_outcome": 0,
+          "mastery_after": 0.237289,
+          "reward": 0.023589,
+          "response": "It looks like you've been working on mastering Python fundamentals but haven't covered data types. Let's take a closer look at one of the recently attempted concepts: data types. Since you're struggling with this, it might be helpful to understand",
+          "target_concept_id": "data_types"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.021026611328125,
+        "reference_kl": 1.048828125,
+        "mean_reward": 0.023589,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.0252685546875,
+        "reference_kl": 1.265625,
+        "mean_reward": 0.023589,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 13,
+    "state": {
+      "learner_id": "learner_041",
+      "interaction_order": 21,
+      "current_problem_id": "modules_q3",
+      "current_concept_id": "modules",
+      "current_skill_id": "modules_packages",
+      "problem_difficulty": 3,
+      "question_type": "debugging",
+      "current_mastery": 0.4182,
+      "prerequisite_mastery": {
+        "python_syntax": 0.0
+      },
+      "recent_accuracy": 0.6,
+      "recent_response_times": [
+        25.6,
+        28.2,
+        43.2,
+        25.8,
+        64.7
+      ],
+      "average_response_time": 37.5,
+      "attempts_on_concept": 4,
+      "learning_trend": "declining",
+      "learning_trend_delta": -0.6666666666666667,
+      "recent_interactions": [
+        {
+          "problem_id": "syntax_errors_q5",
+          "concept_id": "syntax_errors",
+          "correctness": 1,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "type_conversion_q3",
+          "concept_id": "type_conversion",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "type_conversion_q4",
+          "concept_id": "type_conversion",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "type_conversion_q1",
+          "concept_id": "type_conversion",
+          "correctness": 1,
+          "difficulty": 1
+        },
+        {
+          "problem_id": "modules_q3",
+          "concept_id": "modules",
+          "correctness": 0,
+          "difficulty": 3
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "python_syntax"
+        ],
+        "skill_id": "modules_packages"
+      },
+      "current_interaction": {
+        "correctness": 0,
+        "response_time": 64.7,
+        "attempt_number": 4
+      },
+      "history_length": 21
+    },
+    "rewards": [
+      0.06981599999999999,
+      0.06981599999999999,
+      0.06981599999999999,
+      0.06981599999999999
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "It looks like your mastery in modules is declining. Let's review the basics of modules and how they are used in programming. Remember, a module is essentially a container that holds related code. When you create a new module, you can import",
+        "info": {
+          "mastery_before": 0.4182,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7183719009536386,
+          "quiz_outcome": 1,
+          "mastery_after": 0.488016,
+          "reward": 0.06981599999999999,
+          "response": "It looks like your mastery in modules is declining. Let's review the basics of modules and how they are used in programming. Remember, a module is essentially a container that holds related code. When you create a new module, you can import",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "I understand that you're struggling with modules in programming. Let's first review what a module is: it's a set of functions that work together to perform a specific task. Modules are usually used in large projects to keep code organized and reusable",
+        "info": {
+          "mastery_before": 0.4182,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7183719009536386,
+          "quiz_outcome": 1,
+          "mastery_after": 0.488016,
+          "reward": 0.06981599999999999,
+          "response": "I understand that you're struggling with modules in programming. Let's first review what a module is: it's a set of functions that work together to perform a specific task. Modules are usually used in large projects to keep code organized and reusable",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Quiz",
+        "response": "I see you're struggling with modules and packages in programming. It's important to understand these concepts to effectively use modules in your code. Here\u2019s a brief overview and some practice problems:\n\n1. **Module Definition**: In programming, a module",
+        "info": {
+          "mastery_before": 0.4182,
+          "action": "Quiz",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7183719009536386,
+          "quiz_outcome": 1,
+          "mastery_after": 0.488016,
+          "reward": 0.06981599999999999,
+          "response": "I see you're struggling with modules and packages in programming. It's important to understand these concepts to effectively use modules in your code. Here\u2019s a brief overview and some practice problems:\n\n1. **Module Definition**: In programming, a module",
+          "target_concept_id": "modules"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It seems you're struggling with modules and packages. Let's go over the basics together to help you understand. A module is a reusable piece of code in a programming language, and a package is a collection of modules that share common functionality.",
+        "info": {
+          "mastery_before": 0.4182,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.7183719009536386,
+          "quiz_outcome": 1,
+          "mastery_after": 0.488016,
+          "reward": 0.06981599999999999,
+          "response": "It seems you're struggling with modules and packages. Let's go over the basics together to help you understand. A module is a reusable piece of code in a programming language, and a package is a collection of modules that share common functionality.",
+          "target_concept_id": "modules"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.003238677978515625,
+        "reference_kl": 0.162109375,
+        "mean_reward": 0.06981599999999999,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.00351715087890625,
+        "reference_kl": 0.176025390625,
+        "mean_reward": 0.06981599999999999,
+        "reward_std": 0.0
+      }
+    ]
+  },
+  {
+    "episode": 14,
+    "state": {
+      "learner_id": "learner_152",
+      "interaction_order": 18,
+      "current_problem_id": "dictionaries_q1",
+      "current_concept_id": "dictionaries",
+      "current_skill_id": "data_structures",
+      "problem_difficulty": 2,
+      "question_type": "conceptual",
+      "current_mastery": 0.2217,
+      "prerequisite_mastery": {
+        "data_types": 0.1385
+      },
+      "recent_accuracy": 0.4,
+      "recent_response_times": [
+        109.2,
+        71.8,
+        74.1,
+        81.5,
+        53.6
+      ],
+      "average_response_time": 78.03999999999999,
+      "attempts_on_concept": 3,
+      "learning_trend": "insufficient_data",
+      "learning_trend_delta": 0.0,
+      "recent_interactions": [
+        {
+          "problem_id": "data_types_q4",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "data_types_q3",
+          "concept_id": "data_types",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "dictionaries_q5",
+          "concept_id": "dictionaries",
+          "correctness": 1,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "dictionaries_q2",
+          "concept_id": "dictionaries",
+          "correctness": 0,
+          "difficulty": 2
+        },
+        {
+          "problem_id": "dictionaries_q1",
+          "concept_id": "dictionaries",
+          "correctness": 1,
+          "difficulty": 2
+        }
+      ],
+      "local_kg_context": {
+        "prerequisites": [
+          "data_types"
+        ],
+        "skill_id": "data_structures"
+      },
+      "current_interaction": {
+        "correctness": 1,
+        "response_time": 53.6,
+        "attempt_number": 3
+      },
+      "history_length": 18
+    },
+    "rewards": [
+      0.09339599999999998,
+      0.09339599999999998,
+      0.09339599999999998,
+      0.09339599999999998
+    ],
+    "advantages": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "candidates": [
+      {
+        "action": "Feedback",
+        "response": "It looks like you're having some trouble with dictionaries, as evidenced by your low mastery level and recent accuracy. Let's start by reviewing common dictionary operations:\n- Accessing values by key: `dictionary[key]`\n- Adding a new key",
+        "info": {
+          "mastery_before": 0.2217,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6326029893244034,
+          "quiz_outcome": 1,
+          "mastery_after": 0.315096,
+          "reward": 0.09339599999999998,
+          "response": "It looks like you're having some trouble with dictionaries, as evidenced by your low mastery level and recent accuracy. Let's start by reviewing common dictionary operations:\n- Accessing values by key: `dictionary[key]`\n- Adding a new key",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "I understand that you're having difficulty with dictionaries. A dictionary in programming is a data structure that maps keys to associated values. In Python, you can create a dictionary using curly braces { }. For example, you could create a dictionary to store",
+        "info": {
+          "mastery_before": 0.2217,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6326029893244034,
+          "quiz_outcome": 1,
+          "mastery_after": 0.315096,
+          "reward": 0.09339599999999998,
+          "response": "I understand that you're having difficulty with dictionaries. A dictionary in programming is a data structure that maps keys to associated values. In Python, you can create a dictionary using curly braces { }. For example, you could create a dictionary to store",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "You're performing well on dictionary-related problems, but your mastery level is quite low at 0.22. Keep practicing with examples like \"dictionaries_q2\" and \"dictionaries_q3\". These will help you build a strong",
+        "info": {
+          "mastery_before": 0.2217,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6326029893244034,
+          "quiz_outcome": 1,
+          "mastery_after": 0.315096,
+          "reward": 0.09339599999999998,
+          "response": "You're performing well on dictionary-related problems, but your mastery level is quite low at 0.22. Keep practicing with examples like \"dictionaries_q2\" and \"dictionaries_q3\". These will help you build a strong",
+          "target_concept_id": "dictionaries"
+        }
+      },
+      {
+        "action": "Feedback",
+        "response": "It seems like you're having trouble with dictionaries, which is good because they can be tricky. Let's look at a simple example to understand how they work. We'll start with the `dict()` constructor to create a dictionary from a list",
+        "info": {
+          "mastery_before": 0.2217,
+          "action": "Feedback",
+          "quiz_difficulty": 0.5,
+          "probability_correct": 0.6326029893244034,
+          "quiz_outcome": 1,
+          "mastery_after": 0.315096,
+          "reward": 0.09339599999999998,
+          "response": "It seems like you're having trouble with dictionaries, which is good because they can be tricky. Let's look at a simple example to understand how they work. We'll start with the `dict()` constructor to create a dictionary from a list",
+          "target_concept_id": "dictionaries"
+        }
+      }
+    ],
+    "updates": [
+      {
+        "loss": 0.0162353515625,
+        "reference_kl": 0.8125,
+        "mean_reward": 0.09339599999999998,
+        "reward_std": 0.0
+      },
+      {
+        "loss": 0.01678466796875,
+        "reference_kl": 0.837890625,
+        "mean_reward": 0.09339599999999998,
+        "reward_std": 0.0
+      }
+    ]
+  }
+]

@@ -87,7 +87,10 @@ def update_group(policy, optimizer, group, clip_range, kl_coefficient, max_grad_
     policy.train()
     policy.qwen.eval()
     optimizer.zero_grad(set_to_none=True)
-    losses, kls = [], []
+    if not group:
+        raise ValueError("GRPO update requires at least one candidate")
+    metric_sums = {"loss": 0.0, "reference_kl": 0.0}
+    candidate_scale = 1.0 / len(group)
     for item in group:
         (new_action, new_response, _value, action_distribution,
          response_distribution) = policy.evaluate_transition(item)
@@ -116,18 +119,23 @@ def update_group(policy, optimizer, group, clip_range, kl_coefficient, max_grad_
         else:
             response_kl = action_kl.new_zeros(())
         kl = action_kl + response_kl
-        losses.append(-(action_obj + response_obj) + kl_coefficient * kl)
-        kls.append(kl.detach())
+        # Backpropagate now so this candidate's Qwen graph can be freed before
+        # the next candidate is evaluated. Scaling preserves the group-mean
+        # objective while accumulating the full group's gradient.
+        candidate_loss = -(action_obj + response_obj) + kl_coefficient * kl
+        (candidate_loss * candidate_scale).backward()
+        metric_sums["loss"] += float(candidate_loss.detach().cpu()) * candidate_scale
+        metric_sums["reference_kl"] += float(kl.detach().cpu()) * candidate_scale
+        del candidate_loss, new_action, new_response, action_distribution, response_distribution
 
-    loss = torch.stack(losses).mean()
-    loss.backward()
     torch.nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad],
                                    max_grad_norm)
     optimizer.step()
-    return {"loss": float(loss.detach().cpu()),
-            "reference_kl": float(torch.stack(kls).mean().cpu()),
-            "mean_reward": sum(x["reward"] for x in group) / len(group),
-            "reward_std": torch.tensor([x["reward"] for x in group]).std(unbiased=False).item()}
+    metric_sums.update({
+        "mean_reward": sum(x["reward"] for x in group) / len(group),
+        "reward_std": torch.tensor([x["reward"] for x in group]).std(unbiased=False).item(),
+    })
+    return metric_sums
 
 
 def save_progress(output_dir, episode, metrics, policy, tokenizer, config):

@@ -161,10 +161,13 @@ def main():
     config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
     # GRPO settings can live in a dedicated section; fall back to PPO's common
     # run controls to make this directly usable with the existing config.
-    cfg = {**config.get("ppo", {}), **config.get("grpo", {})}
+    grpo_overrides = config.get("grpo", {})
+    cfg = {**config.get("ppo", {}), **grpo_overrides}
     cfg.setdefault("group_size", 4)
     cfg.setdefault("updates_per_group", cfg.get("ppo_epochs", 1))
-    cfg.setdefault("output_dir", "artifacts/grpo")
+    # Do not inherit PPO's output path when no GRPO-specific path is set.
+    if "output_dir" not in grpo_overrides:
+        cfg["output_dir"] = "artifacts/grpo"
     random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

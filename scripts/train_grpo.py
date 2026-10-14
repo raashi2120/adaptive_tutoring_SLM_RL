@@ -1,0 +1,212 @@
+"""Group-relative policy optimization for Qwen tutoring responses."""
+import json
+import random
+import time
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+
+import torch
+import yaml
+
+from adaptive_tutor.env.learner_simulator import LearnerSimulator
+from adaptive_tutor.io import read_jsonl
+from adaptive_tutor.kg.neo4j_loader import load_kg
+from adaptive_tutor.kg.snapshot_loader import load_kg_snapshot
+from adaptive_tutor.learner.interaction_loader import load_interactions
+from adaptive_tutor.learner.state_builder import state_from_prefix
+from adaptive_tutor.learner.temporal_utils import chronological_groups
+from adaptive_tutor.models.gat import GATEncoder
+from adaptive_tutor.models.policy import GraphQwenPolicy, load_frozen_gat_checkpoint
+from adaptive_tutor.models.qwen import load_qwen
+from adaptive_tutor.training.rollouts import graph_embedding
+
+
+def build_gat(config, device, checkpoint_path):
+    g = config["gat"]
+    gat = GATEncoder(g["input_dim"], g["hidden_dim"], g["output_dim"],
+                     g["num_layers"], g["num_heads"], g["dropout"]).to(device)
+    return load_frozen_gat_checkpoint(gat, checkpoint_path, map_location=device)
+
+
+def make_optimizer(policy, learning_rate, weight_decay):
+    for parameter in policy.projection.parameters():
+        parameter.requires_grad_(True)
+    # GraphQwenPolicy shares its PPO implementation, which constructs a value
+    # head. GRPO does not train or consult that head.
+    for parameter in policy.value_head.parameters():
+        parameter.requires_grad_(False)
+    trainable = [p for p in policy.parameters() if p.requires_grad]
+    if not any(p.requires_grad for p in policy.qwen.parameters()):
+        raise RuntimeError("Qwen has no trainable parameters; configure LoRA before GRPO")
+    return torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=weight_decay)
+
+
+def choose_start(groups, allowed_learners, rng, config, kg):
+    candidates = [learner for learner in allowed_learners if groups.get(learner)]
+    if not candidates:
+        raise ValueError("Training split has no learners with interaction history")
+    learner = rng.choice(candidates)
+    events = groups[learner]
+    history = events[:rng.randrange(1, len(events) + 1)]
+    state = state_from_prefix(learner, history, history[-1],
+                              config["features"]["recent_window"],
+                              config["features"]["mastery_default"], kg)
+    return state, history
+
+
+def collect_group(policy, simulator, kg, state, history, config, device,
+                  group_size, seed, progress=None):
+    """Sample and score several independent actions from exactly one state."""
+    representation = graph_embedding(policy, kg, state, history, config, device)
+    target = state["current_concept_id"]
+    group = []
+    for index in range(group_size):
+        if progress:
+            progress(index + 1, group_size)
+        sampled = policy.sample(representation, state, seed=seed + index)
+        # Reset each candidate to the same state and simulator RNG so score
+        # differences arise from the selected response/action, not RNG drift.
+        simulator.reset(state, history, target_concept_id=target, seed=seed)
+        _next_state, reward, _done, info = simulator.step(
+            sampled["action"], sampled["response"], target_concept_id=target)
+        sampled["reward"] = float(reward)
+        sampled["info"] = info
+        group.append(sampled)
+    rewards = torch.tensor([item["reward"] for item in group], dtype=torch.float32)
+    advantages = (rewards - rewards.mean()) / rewards.std(unbiased=False).clamp_min(1e-8)
+    for item, advantage in zip(group, advantages.tolist()):
+        item["advantage"] = advantage
+    return group
+
+
+def update_group(policy, optimizer, group, clip_range, kl_coefficient, max_grad_norm):
+    """Apply the clipped GRPO objective; no value/critic model is used."""
+    policy.train()
+    policy.qwen.eval()
+    optimizer.zero_grad(set_to_none=True)
+    losses, kls = [], []
+    for item in group:
+        (new_action, new_response, _value, action_distribution,
+         response_distribution) = policy.evaluate_transition(item)
+        advantage = torch.as_tensor(item["advantage"], device=new_action.device,
+                                    dtype=new_action.dtype)
+        old_action = torch.as_tensor(item["old_action_log_prob"], device=new_action.device,
+                                     dtype=new_action.dtype)
+        ratio = (new_action - old_action).exp()
+        action_obj = torch.minimum(ratio * advantage,
+                                   ratio.clamp(1 - clip_range, 1 + clip_range) * advantage)
+        response_obj = new_action.new_zeros(())
+        if new_response.numel():
+            old_response = torch.as_tensor(item["old_response_log_probs"],
+                                            device=new_action.device, dtype=new_action.dtype)
+            token_ratio = (new_response - old_response).exp()
+            response_obj = torch.minimum(
+                token_ratio * advantage,
+                token_ratio.clamp(1 - clip_range, 1 + clip_range) * advantage).mean()
+
+        reference_action, reference_response = policy.reference_transition(item)
+        action_kl = (action_distribution.exp() *
+                     (action_distribution - reference_action)).sum()
+        if new_response.numel():
+            response_kl = (response_distribution.exp() *
+                           (response_distribution - reference_response)).sum(dim=-1).mean()
+        else:
+            response_kl = action_kl.new_zeros(())
+        kl = action_kl + response_kl
+        losses.append(-(action_obj + response_obj) + kl_coefficient * kl)
+        kls.append(kl.detach())
+
+    loss = torch.stack(losses).mean()
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad],
+                                   max_grad_norm)
+    optimizer.step()
+    return {"loss": float(loss.detach().cpu()),
+            "reference_kl": float(torch.stack(kls).mean().cpu()),
+            "mean_reward": sum(x["reward"] for x in group) / len(group),
+            "reward_std": torch.tensor([x["reward"] for x in group]).std(unbiased=False).item()}
+
+
+def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint = output_dir / "grpo_policy.pt"
+    temporary = output_dir / "grpo_policy.pt.tmp"
+    torch.save({"projection": policy.projection.state_dict(),
+                "completed_episodes": episode, "config": config}, temporary)
+    temporary.replace(checkpoint)
+    temp_metrics = output_dir / "metrics.json.tmp"
+    temp_metrics.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    temp_metrics.replace(output_dir / "metrics.json")
+    qwen_out = output_dir / "qwen_lora"
+    qwen_out.mkdir(parents=True, exist_ok=True)
+    policy.qwen.save_pretrained(qwen_out)
+    tokenizer.save_pretrained(qwen_out)
+
+
+def main():
+    config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
+    # GRPO settings can live in a dedicated section; fall back to PPO's common
+    # run controls to make this directly usable with the existing config.
+    cfg = {**config.get("ppo", {}), **config.get("grpo", {})}
+    cfg.setdefault("group_size", 4)
+    cfg.setdefault("updates_per_group", cfg.get("ppo_epochs", 1))
+    cfg.setdefault("output_dir", "artifacts/grpo")
+    random.seed(cfg["seed"])
+    torch.manual_seed(cfg["seed"])
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    checkpoint_path = root / config["training"]["output_dir"] / "gat_checkpoint.pt"
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(f"Missing {checkpoint_path}; run `python scripts/train.py` first")
+
+    snapshot_path = config["kg"].get("snapshot_file")
+    if snapshot_path:
+        kg = load_kg_snapshot(root / snapshot_path)
+        print(f"Loaded KG snapshot from {root / snapshot_path}", flush=True)
+    else:
+        kg = load_kg()
+        print("Loaded KG from Neo4j", flush=True)
+    raw_dir = root / config["data"]["raw_dir"]
+    groups = chronological_groups(load_interactions(raw_dir / config["data"]["interactions_file"]))
+    train_learners = {row["learner_id"] for row in read_jsonl(
+        raw_dir / config["data"]["train_states_file"])}
+    gat = build_gat(config, device, checkpoint_path)
+    tokenizer, qwen = load_qwen(config["qwen"]["model_name"], device=device,
+                                lora=config["qwen"].get("lora"))
+    policy = GraphQwenPolicy(gat, qwen, tokenizer,
+                             generation=config["qwen"].get("generation", {})).to(device)
+    policy.freeze_gat()
+    optimizer = make_optimizer(policy, cfg["learning_rate"], cfg.get("weight_decay", 0.01))
+    simulator = LearnerSimulator(kg, config["simulator"], seed=config["simulator"]["seed"],
+                                 state_config=config["features"])
+    rng = random.Random(cfg["seed"])
+    output_dir = root / cfg["output_dir"]
+    metrics = []
+
+    for episode in range(cfg["episodes"]):
+        started = time.perf_counter()
+        state, history = choose_start(groups, train_learners, rng, config, kg)
+        group = collect_group(policy, simulator, kg, state, history, config, device,
+                              int(cfg["group_size"]), cfg["seed"] + episode * int(cfg["group_size"]))
+        updates = [update_group(policy, optimizer, group, cfg["clip_range"],
+                                cfg.get("kl_coefficient", 0.02), cfg["max_grad_norm"])
+                   for _ in range(int(cfg["updates_per_group"]))]
+        record = {"episode": episode + 1, "state": state,
+                  "rewards": [x["reward"] for x in group],
+                  "advantages": [x["advantage"] for x in group],
+                  "candidates": [{"action": x["action"], "response": x["response"],
+                                  "info": x["info"]} for x in group],
+                  "updates": updates}
+        metrics.append(record)
+        save_progress(output_dir, episode + 1, metrics, policy, tokenizer, config)
+        print(f"Episode {episode + 1}/{cfg['episodes']} complete; "
+              f"mean_reward={updates[-1]['mean_reward']:.4f}; "
+              f"elapsed={time.perf_counter() - started:.1f}s", flush=True)
+    print(f"All episodes complete. Latest GRPO results are saved in {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,3 +5,4 @@ python-dotenv>=1.0
 transformers>=4.37
 peft>=0.10
 pandas
+matplotlib>=3.8

@@ -76,6 +76,14 @@ python scripts/train_ppo.py
 
 The PPO script starts episodes from prefixes of the training-split learner histories, freezes the pretrained GAT, loads Qwen with LoRA, and runs simulated multi-turn tutoring. The simulator's action effects, logistic response parameters, quiz difficulty, mastery update (`alpha: 0.2`), and seed are in `configs/config.yaml`. It logs mastery before/after, action, quiz difficulty, probability of correctness, outcome, and reward. It does not score the generated response text yet. The resulting adapter, projector/value checkpoint, and episode metrics are written to `artifacts/ppo/`.
 
+To plot the saved episode rewards and action counts with Matplotlib, run:
+
+```powershell
+python scripts/visualization_ppo_results.py
+```
+
+This writes `artifacts/ppo/ppo_results.png`. Use `--input` or `--output` to select different files.
+
 This environment is a controllable development simulator, not a validated model of human learning. Simulation reward improvements should not be interpreted as evidence of real-world tutoring effectiveness.
 
 The configured base model is `Qwen/Qwen2.5-1.5B`. Install dependencies and load it for a text-generation smoke run with:

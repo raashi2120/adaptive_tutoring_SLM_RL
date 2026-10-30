@@ -1,8 +1,8 @@
 # Adaptive tutoring state representation
 
-This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, followed by graph-conditioned Qwen PPO training in a configurable stochastic learner simulator. GAT pretraining remains unchanged. PPO loads and freezes that encoder, initializes a linear graph-to-Qwen projection, and updates the projection and Qwen LoRA adapters from simulated mastery-change rewards.
+This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, followed by graph-conditioned Qwen PPO or GRPO training in a configurable stochastic learner simulator. GAT pretraining remains unchanged. Both policy trainers load and freeze that encoder, initialize a linear graph-to-Qwen projection, and update the projection and Qwen LoRA adapters from simulated mastery-change rewards.
 
-> Projection has no separate pretraining stage, dataset, or action-label objective. PPO action log probabilities and reward-derived advantages provide its learning signal. GRPO is not implemented.
+> Projection has no separate pretraining stage, dataset, or action-label objective. PPO action log probabilities and reward-derived advantages provide its learning signal. GRPO compares candidate actions within each state and follows one sampled candidate through a sequential episode.
 
 ## Supplied data and KG
 
@@ -75,6 +75,18 @@ python scripts/train_ppo.py
 ```
 
 The PPO script starts episodes from prefixes of the training-split learner histories, freezes the pretrained GAT, loads Qwen with LoRA, and runs simulated multi-turn tutoring. The simulator's action effects, logistic response parameters, quiz difficulty, mastery update (`alpha: 0.2`), and seed are in `configs/config.yaml`. It logs mastery before/after, action, quiz difficulty, probability of correctness, outcome, and reward. It does not score the generated response text yet. The resulting adapter, projector/value checkpoint, and episode metrics are written to `artifacts/ppo/`.
+
+## GRPO simulator training
+
+After GAT pretraining, run:
+
+```powershell
+python scripts/train_grpo.py
+```
+
+GRPO inherits the episode count and five-turn episode length from the PPO settings unless overridden in a `grpo` section in `configs/config.yaml`. At each turn it samples a group of four candidate tutoring actions, scores them from the same learner state, and uses within-group reward advantages for training. One sampled candidate is committed to the episode simulator, which continues through the remaining turns. The metrics include the same episode-level `total_reward`, `mastery_start`, `mastery_end`, `action_counts`, and `transitions` fields as PPO, plus per-turn candidate groups. Learner starts are selected deterministically from the configured seed in both PPO and GRPO so reruns with matching settings use the same learner/history prefixes. Results are written to `artifacts/grpo/`.
+
+For a head-to-head comparison, rerun both trainers with the same shared simulator and episode settings. Each episode then contains the same number of sequential learner turns and reports the same episode-level outcomes; GRPO's candidate rewards remain internal training signals and should not be compared directly to PPO episode rewards.
 
 To plot the saved episode rewards and action counts with Matplotlib, run:
 

@@ -58,7 +58,7 @@ def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
 
 
 def choose_start(groups, allowed_learners, rng, config, kg):
-    candidates = [learner for learner in allowed_learners if groups.get(learner)]
+    candidates = sorted(learner for learner in allowed_learners if groups.get(learner))
     if not candidates:
         raise ValueError("Training split has no learners with interaction history")
     learner = rng.choice(candidates)

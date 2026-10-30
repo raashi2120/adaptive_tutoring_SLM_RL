@@ -45,7 +45,7 @@ def make_optimizer(policy, learning_rate, weight_decay):
 
 
 def choose_start(groups, allowed_learners, rng, config, kg):
-    candidates = [learner for learner in allowed_learners if groups.get(learner)]
+    candidates = sorted(learner for learner in allowed_learners if groups.get(learner))
     if not candidates:
         raise ValueError("Training split has no learners with interaction history")
     learner = rng.choice(candidates)
@@ -57,9 +57,10 @@ def choose_start(groups, allowed_learners, rng, config, kg):
     return state, history
 
 
-def collect_group(policy, simulator, kg, state, history, config, device,
+def collect_group(policy, candidate_simulator, kg, state, history, config, device,
                   group_size, seed, progress=None):
     """Sample and score several independent actions from exactly one state."""
+    policy.eval()
     representation = graph_embedding(policy, kg, state, history, config, device)
     target = state["current_concept_id"]
     group = []
@@ -69,8 +70,8 @@ def collect_group(policy, simulator, kg, state, history, config, device,
         sampled = policy.sample(representation, state, seed=seed + index)
         # Reset each candidate to the same state and simulator RNG so score
         # differences arise from the selected response/action, not RNG drift.
-        simulator.reset(state, history, target_concept_id=target, seed=seed)
-        _next_state, reward, _done, info = simulator.step(
+        candidate_simulator.reset(state, history, target_concept_id=target, seed=seed)
+        _next_state, reward, _done, info = candidate_simulator.step(
             sampled["action"], sampled["response"], target_concept_id=target)
         sampled["reward"] = float(reward)
         sampled["info"] = info
@@ -164,7 +165,7 @@ def main():
     grpo_overrides = config.get("grpo", {})
     cfg = {**config.get("ppo", {}), **grpo_overrides}
     cfg.setdefault("group_size", 4)
-    cfg.setdefault("updates_per_group", cfg.get("ppo_epochs", 1))
+    cfg.setdefault("updates_per_episode", cfg.get("updates_per_group", cfg.get("ppo_epochs", 1)))
     # Do not inherit PPO's output path when no GRPO-specific path is set.
     if "output_dir" not in grpo_overrides:
         cfg["output_dir"] = "artifacts/grpo"
@@ -199,43 +200,84 @@ def main():
     optimizer = make_optimizer(policy, cfg["learning_rate"], cfg.get("weight_decay", 0.01))
     simulator = LearnerSimulator(kg, config["simulator"], seed=config["simulator"]["seed"],
                                  state_config=config["features"])
+    candidate_simulator = LearnerSimulator(
+        kg, config["simulator"], seed=config["simulator"]["seed"],
+        state_config=config["features"])
     rng = random.Random(cfg["seed"])
     output_dir = root / cfg["output_dir"]
     metrics = []
 
+    updates_per_episode = int(cfg["updates_per_episode"])
     for episode in range(cfg["episodes"]):
         started = time.perf_counter()
         print(f"Episode {episode + 1}/{cfg['episodes']}: choosing learner state...", flush=True)
-        state, history = choose_start(groups, train_learners, rng, config, kg)
-        print(f"Episode {episode + 1}/{cfg['episodes']}: sampling {cfg['group_size']} candidates...",
-              flush=True)
+        initial_state, initial_history = choose_start(groups, train_learners, rng, config, kg)
+        episode_seed = cfg["seed"] + episode
+        current_state = simulator.reset(initial_state, initial_history, seed=episode_seed)
+        current_history = simulator.history
+        target = initial_state["current_concept_id"]
+        mastery_start = float(initial_state["current_mastery"])
+        candidate_groups, transitions = [], []
 
-        def report_candidate(candidate, total, status):
-            print(f"Episode {episode + 1}/{cfg['episodes']}: "
-                  f"candidate {candidate}/{total} {status}.", flush=True)
+        # Compare candidates at each state, then follow one policy sample for
+        # the next turn so GRPO produces the same kind of sequential episode as PPO.
+        for turn in range(int(cfg["episode_steps"])):
+            print(f"Episode {episode + 1}/{cfg['episodes']}: turn "
+                  f"{turn + 1}/{cfg['episode_steps']}, sampling "
+                  f"{cfg['group_size']} candidates...", flush=True)
 
-        group = collect_group(policy, simulator, kg, state, history, config, device,
-                              int(cfg["group_size"]), cfg["seed"] + episode * int(cfg["group_size"]),
-                              progress=report_candidate)
-        print(f"Episode {episode + 1}/{cfg['episodes']}: group rollout complete; "
-              f"running {cfg['updates_per_group']} GRPO updates...", flush=True)
+            def report_candidate(candidate, total, status):
+                print(f"Episode {episode + 1}/{cfg['episodes']}: turn {turn + 1}, "
+                      f"candidate {candidate}/{total} {status}.", flush=True)
+
+            group = collect_group(
+                policy, candidate_simulator, kg, current_state, current_history,
+                config, device, int(cfg["group_size"]), episode_seed + turn,
+                progress=report_candidate)
+            candidate_groups.append(group)
+
+            # Candidate zero is an ordinary policy sample. Commit it to the
+            # episode simulator, whose RNG continues across the five turns.
+            chosen = group[0]
+            next_state, reward, _done, info = simulator.step(
+                chosen["action"], chosen["response"], target_concept_id=target)
+            transitions.append({"action": chosen["action"], "response": chosen["response"],
+                                "reward": float(reward), "info": info})
+            current_state = next_state
+            current_history = simulator.history
+
+        flat_group = [candidate for group in candidate_groups for candidate in group]
+        print(f"Episode {episode + 1}/{cfg['episodes']}: rollout complete; "
+              f"running {updates_per_episode} GRPO updates...", flush=True)
         updates = []
-        for update_index in range(int(cfg["updates_per_group"])):
+        for update_index in range(updates_per_episode):
             print(f"Episode {episode + 1}/{cfg['episodes']}: "
-                  f"GRPO update {update_index + 1}/{cfg['updates_per_group']}...", flush=True)
+                  f"GRPO update {update_index + 1}/{updates_per_episode}...", flush=True)
             updates.append(update_group(
-                policy, optimizer, group, cfg["clip_range"],
+                policy, optimizer, flat_group, cfg["clip_range"],
                 cfg.get("kl_coefficient", 0.02), cfg["max_grad_norm"]))
-        record = {"episode": episode + 1, "state": state,
-                  "rewards": [x["reward"] for x in group],
-                  "advantages": [x["advantage"] for x in group],
-                  "candidates": [{"action": x["action"], "response": x["response"],
-                                  "info": x["info"]} for x in group],
-                  "updates": updates}
+
+        action_counts = {action: sum(item["action"] == action for item in transitions)
+                         for action in ("Quiz", "Practice", "Hint", "Feedback", "Example")}
+        record = {
+            "episode": episode + 1,
+            "total_reward": sum(item["reward"] for item in transitions),
+            "mastery_start": mastery_start,
+            "mastery_end": float(transitions[-1]["info"]["mastery_after"]),
+            "action_counts": action_counts,
+            "transitions": [item["info"] for item in transitions],
+            "candidate_groups": [{
+                "rewards": [x["reward"] for x in group],
+                "advantages": [x["advantage"] for x in group],
+                "candidates": [{"action": x["action"], "response": x["response"],
+                                "info": x["info"]} for x in group],
+            } for group in candidate_groups],
+            "updates": updates,
+        }
         metrics.append(record)
         save_progress(output_dir, episode + 1, metrics, policy, tokenizer, config)
         print(f"Episode {episode + 1}/{cfg['episodes']} complete; "
-              f"mean_reward={updates[-1]['mean_reward']:.4f}; "
+              f"reward={record['total_reward']:.4f}; "
               f"elapsed={time.perf_counter() - started:.1f}s", flush=True)
     print(f"All episodes complete. Latest GRPO results are saved in {output_dir}")
 

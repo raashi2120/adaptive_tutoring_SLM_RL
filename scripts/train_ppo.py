@@ -1,6 +1,5 @@
 """PPO fine-tuning of Qwen action+response generation in the learner simulator."""
 import json
-import random
 import time
 from pathlib import Path
 import sys
@@ -16,13 +15,16 @@ from adaptive_tutor.io import read_jsonl
 from adaptive_tutor.kg.neo4j_loader import load_kg
 from adaptive_tutor.kg.snapshot_loader import load_kg_snapshot
 from adaptive_tutor.learner.interaction_loader import load_interactions
-from adaptive_tutor.learner.state_builder import state_from_prefix
 from adaptive_tutor.learner.temporal_utils import chronological_groups
 from adaptive_tutor.models.gat import GATEncoder
 from adaptive_tutor.models.policy import GraphQwenPolicy, load_frozen_gat_checkpoint
 from adaptive_tutor.models.qwen import load_qwen
 from adaptive_tutor.training.ppo import make_ppo_optimizer, ppo_update
 from adaptive_tutor.training.rollouts import collect_episode
+from adaptive_tutor.training.starts import choose_start, describe_start
+from adaptive_tutor.training.gpu_memory import (
+    format_gpu_memory, gpu_memory_snapshot, reset_gpu_memory_peak,
+)
 
 
 def build_gat(config, device, checkpoint_path):
@@ -57,24 +59,9 @@ def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
     tokenizer.save_pretrained(qwen_out)
 
 
-def choose_start(groups, allowed_learners, rng, config, kg):
-    candidates = sorted(learner for learner in allowed_learners if groups.get(learner))
-    if not candidates:
-        raise ValueError("Training split has no learners with interaction history")
-    learner = rng.choice(candidates)
-    events = groups[learner]
-    end = rng.randrange(1, len(events) + 1)
-    history = events[:end]
-    state = state_from_prefix(
-        learner, history, history[-1], config["features"]["recent_window"],
-        config["features"]["mastery_default"], kg)
-    return state, history
-
-
 def main():
     config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
     ppo_cfg = config["ppo"]
-    random.seed(ppo_cfg["seed"])
     torch.manual_seed(ppo_cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint_path = root / config["training"]["output_dir"] / "gat_checkpoint.pt"
@@ -112,15 +99,18 @@ def main():
     simulator = LearnerSimulator(
         kg, config["simulator"], seed=config["simulator"]["seed"],
         state_config=config["features"])
-    rng = random.Random(ppo_cfg["seed"])
+    reset_gpu_memory_peak(device)
+    print(format_gpu_memory(gpu_memory_snapshot(device)), flush=True)
     output_dir = root / ppo_cfg["output_dir"]
     output_dir.mkdir(parents=True, exist_ok=True)
     metrics = []
 
     for episode in range(ppo_cfg["episodes"]):
+        reset_gpu_memory_peak(device)
         episode_started = time.perf_counter()
         print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: choosing start state...", flush=True)
-        state, history = choose_start(groups, train_learners, rng, config, kg)
+        state, history = choose_start(groups, train_learners,
+                                      ppo_cfg["seed"] + episode, config, kg)
         print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: collecting {ppo_cfg['episode_steps']} rollout turns...", flush=True)
         def report_turn(turn, status):
             print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: turn {turn}/{ppo_cfg['episode_steps']} {status}.", flush=True)
@@ -138,8 +128,11 @@ def main():
                 entropy_coefficient=ppo_cfg["entropy_coefficient"],
                 max_grad_norm=ppo_cfg["max_grad_norm"])
             episode_metrics.append({key: float(value.cpu()) for key, value in stats.items()})
+        memory = gpu_memory_snapshot(device)
         metrics.append({
             "episode": episode + 1,
+            "start": describe_start(state, history),
+            "gpu_memory": memory,
             "total_reward": sum(item["reward"] for item in transitions),
             "mastery_start": logs[0]["mastery_before"],
             "mastery_end": logs[-1]["mastery_after"],
@@ -152,6 +145,7 @@ def main():
         print(f"Saved checkpoint and cumulative metrics after episode {episode + 1}.", flush=True)
         print(f"Episode {episode + 1}/{ppo_cfg['episodes']} complete; "
               f"reward={metrics[-1]['total_reward']:.4f}; "
+              f"{format_gpu_memory(memory)}; "
               f"elapsed={time.perf_counter() - episode_started:.1f}s", flush=True)
 
     print(f"All episodes complete. Latest PPO results are saved in {output_dir}")

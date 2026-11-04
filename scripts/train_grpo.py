@@ -1,6 +1,5 @@
 """Group-relative policy optimization for Qwen tutoring responses."""
 import json
-import random
 import time
 from pathlib import Path
 import sys
@@ -16,12 +15,15 @@ from adaptive_tutor.io import read_jsonl
 from adaptive_tutor.kg.neo4j_loader import load_kg
 from adaptive_tutor.kg.snapshot_loader import load_kg_snapshot
 from adaptive_tutor.learner.interaction_loader import load_interactions
-from adaptive_tutor.learner.state_builder import state_from_prefix
 from adaptive_tutor.learner.temporal_utils import chronological_groups
 from adaptive_tutor.models.gat import GATEncoder
 from adaptive_tutor.models.policy import GraphQwenPolicy, load_frozen_gat_checkpoint
 from adaptive_tutor.models.qwen import load_qwen
 from adaptive_tutor.training.rollouts import graph_embedding
+from adaptive_tutor.training.starts import choose_start, describe_start
+from adaptive_tutor.training.gpu_memory import (
+    format_gpu_memory, gpu_memory_snapshot, reset_gpu_memory_peak,
+)
 
 
 def build_gat(config, device, checkpoint_path):
@@ -42,19 +44,6 @@ def make_optimizer(policy, learning_rate, weight_decay):
     if not any(p.requires_grad for p in policy.qwen.parameters()):
         raise RuntimeError("Qwen has no trainable parameters; configure LoRA before GRPO")
     return torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=weight_decay)
-
-
-def choose_start(groups, allowed_learners, rng, config, kg):
-    candidates = sorted(learner for learner in allowed_learners if groups.get(learner))
-    if not candidates:
-        raise ValueError("Training split has no learners with interaction history")
-    learner = rng.choice(candidates)
-    events = groups[learner]
-    history = events[:rng.randrange(1, len(events) + 1)]
-    state = state_from_prefix(learner, history, history[-1],
-                              config["features"]["recent_window"],
-                              config["features"]["mastery_default"], kg)
-    return state, history
 
 
 def collect_group(policy, candidate_simulator, kg, state, history, config, device,
@@ -169,7 +158,6 @@ def main():
     # Do not inherit PPO's output path when no GRPO-specific path is set.
     if "output_dir" not in grpo_overrides:
         cfg["output_dir"] = "artifacts/grpo"
-    random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
@@ -203,15 +191,18 @@ def main():
     candidate_simulator = LearnerSimulator(
         kg, config["simulator"], seed=config["simulator"]["seed"],
         state_config=config["features"])
-    rng = random.Random(cfg["seed"])
+    reset_gpu_memory_peak(device)
+    print(format_gpu_memory(gpu_memory_snapshot(device)), flush=True)
     output_dir = root / cfg["output_dir"]
     metrics = []
 
     updates_per_episode = int(cfg["updates_per_episode"])
     for episode in range(cfg["episodes"]):
+        reset_gpu_memory_peak(device)
         started = time.perf_counter()
         print(f"Episode {episode + 1}/{cfg['episodes']}: choosing learner state...", flush=True)
-        initial_state, initial_history = choose_start(groups, train_learners, rng, config, kg)
+        initial_state, initial_history = choose_start(
+            groups, train_learners, config["ppo"]["seed"] + episode, config, kg)
         episode_seed = cfg["seed"] + episode
         current_state = simulator.reset(initial_state, initial_history, seed=episode_seed)
         current_history = simulator.history
@@ -259,8 +250,11 @@ def main():
 
         action_counts = {action: sum(item["action"] == action for item in transitions)
                          for action in ("Quiz", "Practice", "Hint", "Feedback", "Example")}
+        memory = gpu_memory_snapshot(device)
         record = {
             "episode": episode + 1,
+            "start": describe_start(initial_state, initial_history),
+            "gpu_memory": memory,
             "total_reward": sum(item["reward"] for item in transitions),
             "mastery_start": mastery_start,
             "mastery_end": float(transitions[-1]["info"]["mastery_after"]),
@@ -278,6 +272,7 @@ def main():
         save_progress(output_dir, episode + 1, metrics, policy, tokenizer, config)
         print(f"Episode {episode + 1}/{cfg['episodes']} complete; "
               f"reward={record['total_reward']:.4f}; "
+              f"{format_gpu_memory(memory)}; "
               f"elapsed={time.perf_counter() - started:.1f}s", flush=True)
     print(f"All episodes complete. Latest GRPO results are saved in {output_dir}")
 

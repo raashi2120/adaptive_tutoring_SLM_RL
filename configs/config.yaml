@@ -54,6 +54,17 @@ simulator:
     alpha: 0.2
     correct_gain: 1.0
     incorrect_gain: 0.25
+llm_judge:
+  enabled: true
+  # Change only provider/model to switch between hosted Gemini and local Ollama.
+  provider: gemini
+  model: gemini-3.8-flash
+  api_key_env: GEMINI_API_KEY
+  base_url: http://localhost:11434
+  timeout_seconds: 120
+  action_fit_weight: 0.01
+  response_quality_weight: 0.01
+  critical_error_penalty: 0.05
 ppo:
   seed: 42
   episodes: 50

@@ -21,6 +21,7 @@ from adaptive_tutor.models.policy import GraphQwenPolicy, load_frozen_gat_checkp
 from adaptive_tutor.models.qwen import load_qwen
 from adaptive_tutor.training.rollouts import graph_embedding
 from adaptive_tutor.training.starts import choose_start, describe_start
+from adaptive_tutor.training.llm_judge import build_tutor_judge
 from adaptive_tutor.training.gpu_memory import (
     format_gpu_memory, gpu_memory_snapshot, reset_gpu_memory_peak,
 )
@@ -47,7 +48,7 @@ def make_optimizer(policy, learning_rate, weight_decay):
 
 
 def collect_group(policy, candidate_simulator, kg, state, history, config, device,
-                  group_size, seed, progress=None):
+                  group_size, seed, progress=None, judge=None):
     """Sample and score several independent actions from exactly one state."""
     policy.eval()
     representation = graph_embedding(policy, kg, state, history, config, device)
@@ -57,12 +58,24 @@ def collect_group(policy, candidate_simulator, kg, state, history, config, devic
         if progress:
             progress(index + 1, group_size, "generating")
         sampled = policy.sample(representation, state, seed=seed + index)
+        # Score the candidate before sampling its simulator outcome.
+        judge_scores = (judge.score(state, sampled["action"], sampled["response"])
+                        if judge is not None else None)
         # Reset each candidate to the same state and simulator RNG so score
         # differences arise from the selected response/action, not RNG drift.
         candidate_simulator.reset(state, history, target_concept_id=target, seed=seed)
         _next_state, reward, _done, info = candidate_simulator.step(
             sampled["action"], sampled["response"], target_concept_id=target)
-        sampled["reward"] = float(reward)
+        simulator_reward = float(reward)
+        judge_reward = float(judge_scores["judge_reward"]) if judge_scores else 0.0
+        sampled["simulator_reward"] = simulator_reward
+        sampled["judge_scores"] = judge_scores
+        sampled["judge_reward"] = judge_reward
+        sampled["reward"] = simulator_reward + judge_reward
+        info.update({"simulator_reward": simulator_reward,
+                     "judge_scores": judge_scores,
+                     "judge_reward": judge_reward,
+                     "training_reward": sampled["reward"]})
         sampled["info"] = info
         group.append(sampled)
         if progress:
@@ -149,6 +162,8 @@ def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
 
 def main():
     config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
+    judge = build_tutor_judge(config, root)
+    print(f"{judge.provider.title()} judge enabled." if judge else "LLM judge disabled.", flush=True)
     # GRPO settings can live in a dedicated section; fall back to PPO's common
     # run controls to make this directly usable with the existing config.
     grpo_overrides = config.get("grpo", {})
@@ -224,7 +239,7 @@ def main():
             group = collect_group(
                 policy, candidate_simulator, kg, current_state, current_history,
                 config, device, int(cfg["group_size"]), episode_seed + turn,
-                progress=report_candidate)
+                progress=report_candidate, judge=judge)
             candidate_groups.append(group)
 
             # Candidate zero is an ordinary policy sample. Commit it to the
@@ -232,8 +247,19 @@ def main():
             chosen = group[0]
             next_state, reward, _done, info = simulator.step(
                 chosen["action"], chosen["response"], target_concept_id=target)
+            simulator_reward = float(reward)
+            judge_reward = float(chosen["judge_reward"])
+            training_reward = simulator_reward + judge_reward
+            info.update({"simulator_reward": simulator_reward,
+                         "judge_scores": chosen["judge_scores"],
+                         "judge_reward": judge_reward,
+                         "training_reward": training_reward})
             transitions.append({"action": chosen["action"], "response": chosen["response"],
-                                "reward": float(reward), "info": info})
+                                "reward": simulator_reward,
+                                "training_reward": training_reward,
+                                "judge_reward": judge_reward,
+                                "judge_scores": chosen["judge_scores"],
+                                "info": info})
             current_state = next_state
             current_history = simulator.history
 
@@ -256,12 +282,16 @@ def main():
             "start": describe_start(initial_state, initial_history),
             "gpu_memory": memory,
             "total_reward": sum(item["reward"] for item in transitions),
+            "total_training_reward": sum(item["training_reward"] for item in transitions),
+            "total_judge_reward": sum(item["judge_reward"] for item in transitions),
             "mastery_start": mastery_start,
             "mastery_end": float(transitions[-1]["info"]["mastery_after"]),
             "action_counts": action_counts,
             "transitions": [item["info"] for item in transitions],
             "candidate_groups": [{
                 "rewards": [x["reward"] for x in group],
+                "simulator_rewards": [x["simulator_reward"] for x in group],
+                "judge_rewards": [x["judge_reward"] for x in group],
                 "advantages": [x["advantage"] for x in group],
                 "candidates": [{"action": x["action"], "response": x["response"],
                                 "info": x["info"]} for x in group],

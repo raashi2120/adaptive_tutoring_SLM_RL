@@ -1,6 +1,6 @@
 # Adaptive tutoring state representation
 
-This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, followed by graph-conditioned Qwen PPO or GRPO training in a configurable stochastic learner simulator. GAT pretraining remains unchanged. Both policy trainers load and freeze that encoder, initialize a linear graph-to-Qwen projection, and update the projection and Qwen LoRA adapters from simulated mastery-change rewards.
+This repository implements KG + learner history → temporal learner state → local graph → GAT pretraining, followed by graph-conditioned Qwen PPO or GRPO training in a configurable stochastic learner simulator. GAT pretraining remains unchanged. Both policy trainers load and freeze that encoder, initialize a linear graph-to-Qwen projection, and update the projection and Qwen LoRA adapters using simulator rewards plus optional scores from a frozen Gemini or Ollama judge.
 
 > Projection has no separate pretraining stage, dataset, or action-label objective. PPO action log probabilities and reward-derived advantages provide its learning signal. GRPO compares candidate actions within each state and follows one sampled candidate through a sequential episode.
 
@@ -8,7 +8,7 @@ This repository implements KG + learner history → temporal learner state → l
 
 `data/raw/` contains the supplied interaction JSONL and the train/validation/test learner-state JSONL files. The state files provide the reference schema and learner-level split. Their `prompt` field is intentionally dropped because it asks for tutoring intervention text; it is not a state feature or label. Any leftover copy of the previous Neo4j command-history text is unused and not required to run the pipeline.
 
-The KG is loaded live from Neo4j Aura by `kg/neo4j_loader.py`. It reads Domain, Skill, Concept, and Problem nodes plus the explicit `CONTAINS`, `HAS_PROBLEM`, and `PREREQUISITE_OF` edges. It expects entity IDs in `id` (falling back to `name`) and the relationship directions shown in the existing graph. The `.env` file is present with blank values; fill `NEO4J_URI`, `NEO4J_USERNAME`, and `NEO4J_PASSWORD`, and set `NEO4J_DATABASE` if needed. `.env` is ignored by Git; `.env.example` documents the keys. Credentials are never included in source or printed by the pipeline.
+The KG is loaded live from Neo4j Aura by `kg/neo4j_loader.py`. It reads Domain, Skill, Concept, and Problem nodes plus the explicit `CONTAINS`, `HAS_PROBLEM`, and `PREREQUISITE_OF` edges. It expects entity IDs in `id` (falling back to `name`) and the relationship directions shown in the existing graph. The `.env` file is ignored by Git; `.env.example` documents the keys. Fill the Neo4j values if loading from Aura. Gemini needs `GEMINI_API_KEY`; Ollama needs its local service running and the configured model downloaded. Credentials are never included in source or printed by the pipeline.
 
 ## Learner interactions and states
 
@@ -64,7 +64,21 @@ Training caps and other settings are in `configs/config.yaml`. Training saves `a
 
 For a state `S_t`, construct the history prefix `[e_1,...,e_t]`; select an `h`-hop local graph with `N` nodes and `E` directed links; build `x ∈ R^(N×16)` and `edge_index ∈ Z^(2×(E+N))` (the extra `N` edges are self-loops); the GAT produces `H ∈ R^(N×128)`; current-node pooling returns `z_t ∈ R^128`. A run writes a real test learner example and prints the observed node/edge counts and tensor dimensions.
 
-`adaptive_tutor.models.policy.GraphQwenPolicy` conditions Qwen on the frozen GAT representation through the trainable projection token, plus a text prompt containing the current learner context. Qwen's language-model probabilities select one of five allowed strategies (Quiz, Practice, Hint, Feedback, Example), then Qwen generates the tutoring response. PPO scores the selected action and generated response tokens together. A reference distribution comes from the same frozen Qwen base weights with its LoRA adapter disabled; a configurable KL penalty keeps the tuned policy near that reference. There are no optimal-action labels and no projection pretraining phase. `adaptive_tutor.env.LearnerSimulator` receives that action and response, samples a same-concept quiz outcome, updates mastery, and returns exactly `mastery_after - mastery_before` as environment reward. Response quality is passed through but not scored in the initial simulator. `adaptive_tutor.training.ppo` combines clipped policy/value losses and reference KL regularization; LoRA and projector parameters are included, while GAT parameters remain frozen.
+`adaptive_tutor.models.policy.GraphQwenPolicy` conditions Qwen on the frozen GAT representation through the trainable projection token, plus a text prompt containing the current learner context. Qwen's language-model probabilities select one of five allowed strategies (Quiz, Practice, Hint, Feedback, Example), then Qwen generates the tutoring response. PPO scores the selected action and generated response tokens together. A reference distribution comes from the same frozen Qwen base weights with its LoRA adapter disabled; a configurable KL penalty keeps the tuned policy near that reference. There are no optimal-action labels and no projection pretraining phase. `adaptive_tutor.env.LearnerSimulator` receives that action and response, samples a same-concept quiz outcome, updates mastery, and returns `mastery_after - mastery_before` as its simulator reward. When enabled, the frozen LLM judge separately scores action fit, factual accuracy, concept relevance, learner-level fit, and pedagogical usefulness. Its small centered score bonus and critical-error penalty are added to the simulator reward for PPO/GRPO updates. The judge is not trained; only Qwen LoRA and the projection are updated, while GAT remains frozen.
+
+### LLM judge
+
+The judge is enabled by default in `configs/config.yaml`. PPO and GRPO use the same provider-independent judge interface. The judge receives a minimal learner context without learner or problem IDs, plus the sampled action and response. It returns structured JSON scores; the simulator outcome is not included in the judge prompt. By default, the provider is Gemini 3.8 Flash. To use a local Ollama model instead, change only these config values:
+
+```yaml
+llm_judge:
+  provider: ollama
+  model: qwen2.5:3b  # replace with any JSON-capable model downloaded in Ollama
+```
+
+Keep the other `llm_judge` settings as they are. Make sure Ollama is running and that the named model is available locally. To switch back, set `provider: gemini` and provide `GEMINI_API_KEY` in `.env`. No PPO/GRPO code edits are needed when switching providers. Ollama judging runs on your machine; Gemini sends the minimal context and generated response to Google's API.
+
+PPO makes one judge request per rollout turn. GRPO judges every candidate, so with the default four-candidate group it makes four requests per turn. Judge scores, simulator rewards, and combined training rewards are logged separately. Episode `total_reward` remains the simulator-only mastery reward; `total_training_reward` includes the judge shaping term. Set `llm_judge.enabled: false` to run simulator-only training. For fair algorithm comparisons, use the same judge provider/model, rubric, and weights for PPO and GRPO.
 
 ## PPO simulator training
 
@@ -74,7 +88,7 @@ First run GAT pretraining as described above so `artifacts/gat_checkpoint.pt` ex
 python scripts/train_ppo.py
 ```
 
-The PPO script starts episodes from prefixes of the training-split learner histories, freezes the pretrained GAT, loads Qwen with LoRA, and runs simulated multi-turn tutoring. The simulator's action effects, logistic response parameters, quiz difficulty, mastery update (`alpha: 0.2`), and seed are in `configs/config.yaml`. It logs mastery before/after, action, quiz difficulty, probability of correctness, outcome, and reward. It does not score the generated response text yet. The resulting adapter, projector/value checkpoint, and episode metrics are written to `artifacts/ppo/`.
+The PPO script starts episodes from prefixes of the training-split learner histories, freezes the pretrained GAT, loads Qwen with LoRA, and runs simulated multi-turn tutoring. The simulator's action effects, logistic response parameters, quiz difficulty, mastery update (`alpha: 0.2`), and seed are in `configs/config.yaml`. It logs mastery before/after, action, quiz difficulty, probability of correctness, outcome, simulator reward, judge scores, and combined training reward. The resulting adapter, projector/value checkpoint, and episode metrics are written to `artifacts/ppo/`.
 
 ## GRPO simulator training
 
@@ -84,7 +98,7 @@ After GAT pretraining, run:
 python scripts/train_grpo.py
 ```
 
-GRPO inherits the episode count and five-turn episode length from the PPO settings unless overridden in a `grpo` section in `configs/config.yaml`. At each turn it samples a group of four candidate tutoring actions, scores them from the same learner state, and uses within-group reward advantages for training. One sampled candidate is committed to the episode simulator, which continues through the remaining turns. The metrics include the same episode-level `total_reward`, `mastery_start`, `mastery_end`, `action_counts`, and `transitions` fields as PPO, plus per-turn candidate groups. Learner starts are selected deterministically from the configured seed in both PPO and GRPO so reruns with matching settings use the same learner/history prefixes. Results are written to `artifacts/grpo/`.
+GRPO inherits the episode count and five-turn episode length from the PPO settings unless overridden in a `grpo` section in `configs/config.yaml`. At each turn it samples a group of four candidate tutoring actions, scores each candidate with the simulator and (when enabled) the configured LLM judge, then uses within-group combined-reward advantages for training. One sampled candidate is committed to the episode simulator, which continues through the remaining turns. Metrics include simulator-only `total_reward`, combined `total_training_reward`, judge scores, and per-turn candidate groups. Learner starts are selected deterministically from the configured seed in both PPO and GRPO so reruns with matching settings use the same learner/history prefixes. Results are written to `artifacts/grpo/`.
 
 For a head-to-head comparison, rerun both trainers with the same shared simulator and episode settings. Each episode then contains the same number of sequential learner turns and reports the same episode-level outcomes; GRPO's candidate rewards remain internal training signals and should not be compared directly to PPO episode rewards.
 

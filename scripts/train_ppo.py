@@ -22,6 +22,7 @@ from adaptive_tutor.models.qwen import load_qwen
 from adaptive_tutor.training.ppo import make_ppo_optimizer, ppo_update
 from adaptive_tutor.training.rollouts import collect_episode
 from adaptive_tutor.training.starts import choose_start, describe_start
+from adaptive_tutor.training.llm_judge import build_tutor_judge
 from adaptive_tutor.training.gpu_memory import (
     format_gpu_memory, gpu_memory_snapshot, reset_gpu_memory_peak,
 )
@@ -62,6 +63,8 @@ def save_progress(output_dir, episode, metrics, policy, tokenizer, config):
 def main():
     config = yaml.safe_load((root / "configs/config.yaml").read_text(encoding="utf-8"))
     ppo_cfg = config["ppo"]
+    judge = build_tutor_judge(config, root)
+    print(f"{judge.provider.title()} judge enabled." if judge else "LLM judge disabled.", flush=True)
     torch.manual_seed(ppo_cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint_path = root / config["training"]["output_dir"] / "gat_checkpoint.pt"
@@ -116,7 +119,8 @@ def main():
             print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: turn {turn}/{ppo_cfg['episode_steps']} {status}.", flush=True)
         transitions, advantages, returns, logs = collect_episode(
             policy, simulator, kg, state, history, config, device,
-            ppo_cfg["seed"] + episode, progress_callback=report_turn)
+            ppo_cfg["seed"] + episode, progress_callback=report_turn,
+            judge=judge)
         print(f"Episode {episode + 1}/{ppo_cfg['episodes']}: rollout complete; running {ppo_cfg['ppo_epochs']} PPO updates...", flush=True)
         episode_metrics = []
         for _ in range(ppo_cfg["ppo_epochs"]):
@@ -133,7 +137,9 @@ def main():
             "episode": episode + 1,
             "start": describe_start(state, history),
             "gpu_memory": memory,
-            "total_reward": sum(item["reward"] for item in transitions),
+            "total_reward": sum(item["simulator_reward"] for item in transitions),
+            "total_training_reward": sum(item["reward"] for item in transitions),
+            "total_judge_reward": sum(item["judge_reward"] for item in transitions),
             "mastery_start": logs[0]["mastery_before"],
             "mastery_end": logs[-1]["mastery_after"],
             "action_counts": {action: sum(item["action"] == action for item in logs)

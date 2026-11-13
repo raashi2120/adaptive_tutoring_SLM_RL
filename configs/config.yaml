@@ -53,7 +53,7 @@ simulator:
   mastery_update:
     alpha: 0.2
     correct_gain: 1.0
-    incorrect_gain: 0.25
+    incorrect_gain: -0.25
 llm_judge:
   enabled: false
   # Change only provider/model to switch between hosted Gemini and local Ollama.

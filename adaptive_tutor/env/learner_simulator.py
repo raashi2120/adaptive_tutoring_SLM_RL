@@ -82,7 +82,7 @@ class LearnerSimulator:
         update = self.config.get("mastery_update", {})
         alpha = float(update.get("alpha", 0.2))
         outcome_gain = float(update.get("correct_gain", 1.0) if correct
-                             else update.get("incorrect_gain", 0.25))
+                             else update.get("incorrect_gain", -0.25))
         # Interventions create a learning opportunity; correct assessment
         # demonstrates more of that learning than an incorrect assessment.
         change = alpha * effect * outcome_gain * (1.0 - mastery)
@@ -106,6 +106,8 @@ class LearnerSimulator:
         probability = self._quiz_probability(mastery_before, effect, difficulty)
         correct = int(self.rng.random() < probability)
         mastery_after = self._update_mastery(mastery_before, effect, bool(correct))
+        # Reward is the mastery change. A negative incorrect_gain lowers
+        # mastery after a wrong answer and therefore produces a negative reward.
         reward = mastery_after - mastery_before
         self._mastery[target] = mastery_after
         self._turn += 1

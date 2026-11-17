@@ -44,7 +44,7 @@
       ]
     },
     "generation": {
-      "max_new_tokens": 48,
+      "max_new_tokens": 130,
       "temperature": 0.8
     }
   },

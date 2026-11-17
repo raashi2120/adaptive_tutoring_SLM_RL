@@ -1,0 +1,549 @@
+[
+  {
+    "episode": 1,
+    "start": {
+      "learner_id": "learner_123",
+      "history_length": 4,
+      "interaction_ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "gpu_memory": {
+      "allocated_mib": 3105.58740234375,
+      "reserved_mib": 12546.0,
+      "peak_allocated_mib": 11985.58447265625,
+      "peak_reserved_mib": 12546.0
+    },
+    "total_reward": 0.24988028608511997,
+    "total_training_reward": 0.24988028608511997,
+    "total_judge_reward": 0.0,
+    "mastery_start": 0.3464,
+    "mastery_end": 0.59628028608512,
+    "action_counts": {
+      "Quiz": 5,
+      "Practice": 0,
+      "Hint": 0,
+      "Feedback": 0,
+      "Example": 0
+    },
+    "updates": [
+      {
+        "loss": -0.01157909631729126,
+        "policy_loss": -0.011633992195129395,
+        "value_loss": 0.006548860110342503,
+        "action_entropy": 0.3203125,
+        "reference_kl": 0.0
+      },
+      {
+        "loss": 0.017215251922607422,
+        "policy_loss": 0.01702040433883667,
+        "value_loss": 0.006543556693941355,
+        "action_entropy": 0.314453125,
+        "reference_kl": 0.003814697265625
+      }
+    ],
+    "transitions": [
+      {
+        "mastery_before": 0.3464,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.6884322284569057,
+        "quiz_outcome": 1,
+        "mastery_after": 0.424832,
+        "reward": 0.078432,
+        "response": "Hello! For the question about function parameters, let's review what they are and how they work in functions. Parameters are placeholders in a function that can accept different values based on the input. They help functions perform specific operations with varying data types",
+        "target_concept_id": "function_parameters",
+        "simulator_reward": 0.078432,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.078432
+      },
+      {
+        "mastery_before": 0.424832,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7210476006886369,
+        "quiz_outcome": 0,
+        "mastery_after": 0.40757696,
+        "reward": -0.01725504,
+        "response": "To help you master function parameters, let's focus on understanding what they are and how they work. Function parameters are the arguments that you pass into a function to specify what each variable or input should be. They are crucial for defining the behavior",
+        "target_concept_id": "function_parameters",
+        "simulator_reward": -0.01725504,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": -0.01725504
+      },
+      {
+        "mastery_before": 0.40757696,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7140536553572635,
+        "quiz_outcome": 1,
+        "mastery_after": 0.47866772479999997,
+        "reward": 0.07109076479999998,
+        "response": "I see you're having trouble understanding function parameters. How about we go over the basics together? What do you know about functions already?",
+        "target_concept_id": "function_parameters",
+        "simulator_reward": 0.07109076479999998,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.07109076479999998
+      },
+      {
+        "mastery_before": 0.47866772479999997,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7421810170687364,
+        "quiz_outcome": 1,
+        "mastery_after": 0.541227597824,
+        "reward": 0.06255987302400001,
+        "response": "I see that you've struggled with understanding function parameters. Let's approach this by first reviewing what a function parameter is. A function parameter is a variable in a function that specifies the value of a specific argument that you pass into a function.",
+        "target_concept_id": "function_parameters",
+        "simulator_reward": 0.06255987302400001,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.06255987302400001
+      },
+      {
+        "mastery_before": 0.541227597824,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7653889672773397,
+        "quiz_outcome": 1,
+        "mastery_after": 0.59628028608512,
+        "reward": 0.055052688261119975,
+        "response": "To improve, let's focus on recognizing function parameters by their names, especially when they are used within parentheses. Practice naming parameters in a function by replacing placeholders (like x, y, or z) with actual values. This will help you",
+        "target_concept_id": "function_parameters",
+        "simulator_reward": 0.055052688261119975,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.055052688261119975
+      }
+    ]
+  },
+  {
+    "episode": 2,
+    "start": {
+      "learner_id": "learner_009",
+      "history_length": 19,
+      "interaction_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "gpu_memory": {
+      "allocated_mib": 3105.58740234375,
+      "reserved_mib": 13906.0,
+      "peak_allocated_mib": 12014.99658203125,
+      "peak_reserved_mib": 13906.0
+    },
+    "total_reward": 0.25212137717759997,
+    "total_training_reward": 0.25212137717759997,
+    "total_judge_reward": 0.0,
+    "mastery_start": 0.3154,
+    "mastery_end": 0.5675213771776,
+    "action_counts": {
+      "Quiz": 0,
+      "Practice": 0,
+      "Hint": 1,
+      "Feedback": 4,
+      "Example": 0
+    },
+    "updates": [
+      {
+        "loss": 0.001849830150604248,
+        "policy_loss": 0.0011171698570251465,
+        "value_loss": 0.007314056623727083,
+        "action_entropy": 0.298828125,
+        "reference_kl": 0.0028533935546875
+      },
+      {
+        "loss": 0.02108442783355713,
+        "policy_loss": 0.020308613777160645,
+        "value_loss": 0.007309610955417156,
+        "action_entropy": 0.30859375,
+        "reference_kl": 0.009521484375
+      }
+    ],
+    "transitions": [
+      {
+        "mastery_before": 0.3154,
+        "action": "Feedback",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.674980802519447,
+        "quiz_outcome": 1,
+        "mastery_after": 0.397552,
+        "reward": 0.082152,
+        "response": "Hi there! It looks like you're having trouble with understanding return values in functions. Let's go through this step by step: 1. First, remember that a function is a block of code that performs a specific task. 2",
+        "target_concept_id": "return_values",
+        "simulator_reward": 0.082152,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.082152
+      },
+      {
+        "mastery_before": 0.397552,
+        "action": "Feedback",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7099423349205085,
+        "quiz_outcome": 0,
+        "mastery_after": 0.37947856,
+        "reward": -0.018073439999999996,
+        "response": "When working with functions, the return value is the value that the function outputs after it finishes executing. This can be a mathematical result, a message, or any other form of output. Understanding what the function does with its input is key to",
+        "target_concept_id": "return_values",
+        "simulator_reward": -0.018073439999999996,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": -0.018073439999999996
+      },
+      {
+        "mastery_before": 0.37947856,
+        "action": "Feedback",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7024427207839772,
+        "quiz_outcome": 1,
+        "mastery_after": 0.45394113280000004,
+        "reward": 0.07446257280000002,
+        "response": "Given that the recent interactions in the problem area of return values for functions have a mastery score of 0.379, which is declining from the previous score of 0.4, it's clear you need more practice and guidance",
+        "target_concept_id": "return_values",
+        "simulator_reward": 0.07446257280000002,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.07446257280000002
+      },
+      {
+        "mastery_before": 0.45394113280000004,
+        "action": "Feedback",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7326055007435125,
+        "quiz_outcome": 1,
+        "mastery_after": 0.519468196864,
+        "reward": 0.065527064064,
+        "response": "I see you're struggling with the concept of return values in functions, especially with accuracy at 45.4%. Let's review a simple example: function that returns a string. Can you give it a try?",
+        "target_concept_id": "return_values",
+        "simulator_reward": 0.065527064064,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.065527064064
+      },
+      {
+        "mastery_before": 0.519468196864,
+        "action": "Hint",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.738644730407198,
+        "quiz_outcome": 1,
+        "mastery_after": 0.5675213771776,
+        "reward": 0.04805318031359995,
+        "response": "When working with functions, the return value is the result that the function produces. It's important to understand what the function is doing and what it returns. Practice by experimenting with different inputs and observing the outputs.",
+        "target_concept_id": "return_values",
+        "simulator_reward": 0.04805318031359995,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.04805318031359995
+      }
+    ]
+  },
+  {
+    "episode": 3,
+    "start": {
+      "learner_id": "learner_078",
+      "history_length": 17,
+      "interaction_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "gpu_memory": {
+      "allocated_mib": 3105.58740234375,
+      "reserved_mib": 15276.0,
+      "peak_allocated_mib": 12058.96533203125,
+      "peak_reserved_mib": 15276.0
+    },
+    "total_reward": 0.3184506848870399,
+    "total_training_reward": 0.3184506848870399,
+    "total_judge_reward": 0.0,
+    "mastery_start": 0.3424,
+    "mastery_end": 0.6608506848870399,
+    "action_counts": {
+      "Quiz": 4,
+      "Practice": 1,
+      "Hint": 0,
+      "Feedback": 0,
+      "Example": 0
+    },
+    "updates": [
+      {
+        "loss": 0.006966590881347656,
+        "policy_loss": 0.003901064395904541,
+        "value_loss": 0.014525748789310455,
+        "action_entropy": 0.439453125,
+        "reference_kl": 0.01031494140625
+      },
+      {
+        "loss": -0.034407198429107666,
+        "policy_loss": -0.03753620386123657,
+        "value_loss": 0.014519638381898403,
+        "action_entropy": 0.43359375,
+        "reference_kl": 0.010009765625
+      }
+    ],
+    "transitions": [
+      {
+        "mastery_before": 0.3424,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.6867137006519558,
+        "quiz_outcome": 1,
+        "mastery_after": 0.42131199999999996,
+        "reward": 0.07891199999999998,
+        "response": "When working with Python, it's important to understand how different types can be converted to others. This concept can be tricky because it involves changing the representation of data without losing information. To improve your understanding, try converting a string to an integer",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.07891199999999998,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.07891199999999998
+      },
+      {
+        "mastery_before": 0.42131199999999996,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.719629388333334,
+        "quiz_outcome": 1,
+        "mastery_after": 0.49075455999999995,
+        "reward": 0.06944255999999999,
+        "response": "I see that you're in the early stages of learning about type conversion in Python, which is a crucial fundamental skill. Let's review how conversions work in Python. Do you recall the basic types in Python, like integers, floats, and",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.06944255999999999,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.06944255999999999
+      },
+      {
+        "mastery_before": 0.49075455999999995,
+        "action": "Practice",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7652190390542957,
+        "quiz_outcome": 1,
+        "mastery_after": 0.5620489216,
+        "reward": 0.07129436160000002,
+        "response": "To improve your understanding of type conversion in Python, let's solve a practice problem together. Suppose we have a list of integers, and we want to convert them all to floats. Can you demonstrate how to do this?",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.07129436160000002,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.07129436160000002
+      },
+      {
+        "mastery_before": 0.5620489216,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7727838896164518,
+        "quiz_outcome": 1,
+        "mastery_after": 0.614603051008,
+        "reward": 0.05255412940799997,
+        "response": "To improve your understanding of type conversion in Python, let's review the concepts of converting one data type to another. Remember, in Python, you can convert from `int` to `str`, `float`, or other data types using built",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.05255412940799997,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.05255412940799997
+      },
+      {
+        "mastery_before": 0.614603051008,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7907092844301961,
+        "quiz_outcome": 1,
+        "mastery_after": 0.6608506848870399,
+        "reward": 0.04624763387903996,
+        "response": "To improve understanding of type conversion in Python, I recommend practicing conversion between different types. You've shown mastery in understanding this concept (mastery = 0.6146), which is good. We can continue with additional practice problems",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.04624763387903996,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.04624763387903996
+      }
+    ]
+  },
+  {
+    "episode": 4,
+    "start": {
+      "learner_id": "learner_056",
+      "history_length": 27,
+      "interaction_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "gpu_memory": {
+      "allocated_mib": 3105.58740234375,
+      "reserved_mib": 16644.0,
+      "peak_allocated_mib": 12098.72900390625,
+      "peak_reserved_mib": 16644.0
+    },
+    "total_reward": 0.40326971624447994,
+    "total_training_reward": 0.40326971624447994,
+    "total_judge_reward": 0.0,
+    "mastery_start": 0.1461,
+    "mastery_end": 0.5493697162444799,
+    "action_counts": {
+      "Quiz": 5,
+      "Practice": 0,
+      "Hint": 0,
+      "Feedback": 0,
+      "Example": 0
+    },
+    "updates": [
+      {
+        "loss": 0.01601344347000122,
+        "policy_loss": 0.0058380961418151855,
+        "value_loss": 0.027183473110198975,
+        "action_entropy": 0.37890625,
+        "reference_kl": 0.0181884765625
+      },
+      {
+        "loss": 0.009287595748901367,
+        "policy_loss": -0.0008451342582702637,
+        "value_loss": 0.027173710986971855,
+        "action_entropy": 0.37890625,
+        "reference_kl": 0.016357421875
+      }
+    ],
+    "transitions": [
+      {
+        "mastery_before": 0.1461,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.5968121921370214,
+        "quiz_outcome": 1,
+        "mastery_after": 0.248568,
+        "reward": 0.102468,
+        "response": "I see that you've struggled with type conversion in Python. Let's practice a conversion from an integer to a string. Try converting the number 13 into a string. Think step-by-step, break down the steps, and let me",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.102468,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.102468
+      },
+      {
+        "mastery_before": 0.248568,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.645000795156421,
+        "quiz_outcome": 1,
+        "mastery_after": 0.33873984,
+        "reward": 0.09017184,
+        "response": "To convert between different types in Python, you can use built-in functions like `int()`, `float()`, `str()`, and `bool()`. Here\u2019s a quick refresher on each:\n\n- `int()`: Converts a",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.09017184,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.09017184
+      },
+      {
+        "mastery_before": 0.33873984,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.6851366732467273,
+        "quiz_outcome": 1,
+        "mastery_after": 0.4180910592,
+        "reward": 0.07935121919999999,
+        "response": "When converting between different data types in Python, it's important to consider the rules of type conversion. Scalars are converted to containers in Python, so you'll want to ensure that the destination type is compatible with the source type, and any necessary",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.07935121919999999,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.07935121919999999
+      },
+      {
+        "mastery_before": 0.4180910592,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7183278184209376,
+        "quiz_outcome": 1,
+        "mastery_after": 0.487920132096,
+        "reward": 0.06982907289599999,
+        "response": "In Python, strings are immutable, meaning their content cannot be changed after they are created. To convert a type, you can use the `str()` function to convert a number to a string or the `int()` or `float()` functions",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.06982907289599999,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.06982907289599999
+      },
+      {
+        "mastery_before": 0.487920132096,
+        "action": "Quiz",
+        "quiz_difficulty": 0.5,
+        "probability_correct": 0.7457059851166404,
+        "quiz_outcome": 1,
+        "mastery_after": 0.5493697162444799,
+        "reward": 0.06144958414847995,
+        "response": "I understand that you are struggling with type conversion in Python. Let's try this example problem together to reinforce the concept. Consider what type variables should hold integers versus floating-point numbers, and how you'd convert between them.",
+        "target_concept_id": "type_conversion",
+        "simulator_reward": 0.06144958414847995,
+        "judge_scores": null,
+        "judge_reward": 0.0,
+        "training_reward": 0.06144958414847995
+      }
+    ]
+  }
+]

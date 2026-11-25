@@ -67,7 +67,7 @@ llm_judge:
   critical_error_penalty: 0.05
 ppo:
   seed: 42
-  episodes: 50
+  episodes: 500
   episode_steps: 5
   ppo_epochs: 2
   learning_rate: 0.00001
@@ -80,6 +80,9 @@ ppo:
   entropy_coefficient: 0.01
   max_grad_norm: 1.0
   output_dir: artifacts/ppo
+grpo:
+  # Match PPO's two optimizer updates per episode for a clearer comparison.
+  updates_per_episode: 2
 training:
   batch_size: 32
   learning_rate: 0.001

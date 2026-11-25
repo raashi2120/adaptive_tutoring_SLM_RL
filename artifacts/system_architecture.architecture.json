@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Adaptive Tutoring System",
+    "output": "system_architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "data-model", "label": "Data and model", "focus": ["learner-data", "state-pipeline", "knowledge-graph", "gat", "tutor-policy"], "note": "Learner histories and concept structure become graph-aware state for the tutor." },
+      { "id": "training-loop", "label": "Training loop", "focus": ["tutor-policy", "trainer", "simulator", "judge", "artifacts"], "note": "PPO or GRPO tunes the SLM using simulated outcomes and judge feedback." }
+    ]
+  },
+  "components": [
+    { "id": "learner-data", "type": "database", "label": "Learner data", "sublabel": "interactions + split states", "pos": [40, 250], "size": [160, 76] },
+    { "id": "state-pipeline", "type": "backend", "label": "State pipeline", "sublabel": "temporal features + history", "pos": [240, 250], "size": [170, 76] },
+    { "id": "knowledge-graph", "type": "database", "label": "Knowledge graph", "sublabel": "concepts + prerequisites", "pos": [240, 490], "size": [170, 76] },
+    { "id": "gat", "type": "backend", "label": "GAT graph encoder", "sublabel": "pretrained, then frozen", "pos": [450, 250], "size": [170, 76] },
+    { "id": "tutor-policy", "type": "backend", "label": "Tutor policy", "sublabel": "Qwen2.5-1.5B + LoRA", "pos": [660, 250], "size": [180, 76], "tag": "SLM" },
+    { "id": "trainer", "type": "backend", "label": "PPO / GRPO", "sublabel": "policy optimization", "pos": [880, 250], "size": [170, 76] },
+    { "id": "judge", "type": "external", "label": "LLM-as-judge", "sublabel": "Gemini API or Ollama", "pos": [660, 490], "size": [180, 76] },
+    { "id": "simulator", "type": "backend", "label": "Learner simulator", "sublabel": "mastery + outcome reward", "pos": [880, 490], "size": [170, 76] },
+    { "id": "artifacts", "type": "database", "label": "Run artifacts", "sublabel": "LoRA + checkpoint + metrics", "pos": [1080, 250], "size": [180, 76] }
+  ],
+  "connections": [
+    { "id": "data-to-state", "from": "learner-data", "to": "state-pipeline", "variant": "emphasis" },
+    { "id": "kg-to-state", "from": "knowledge-graph", "to": "state-pipeline", "fromSide": "top", "toSide": "bottom" },
+    { "id": "state-to-gat", "from": "state-pipeline", "to": "gat" },
+    { "id": "gat-to-policy", "from": "gat", "to": "tutor-policy", "label": "state embedding", "variant": "emphasis", "labelDy": -48 },
+    { "id": "policy-to-trainer", "from": "tutor-policy", "to": "trainer" },
+    { "id": "trainer-to-simulator", "from": "trainer", "to": "simulator", "fromSide": "bottom", "toSide": "top" },
+    { "id": "trainer-to-judge", "from": "trainer", "to": "judge", "fromSide": "left", "toSide": "right", "via": [[850, 288], [850, 528]] },
+    { "id": "judge-to-trainer", "from": "judge", "to": "trainer", "fromSide": "top", "toSide": "bottom", "via": [[750, 440], [965, 440]] },
+    { "id": "trainer-to-artifacts", "from": "trainer", "to": "artifacts", "label": "save", "variant": "emphasis", "labelDy": -48 }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Inputs and representation", "items": ["Interaction history and learner split states", "Knowledge graph informs temporal learner state", "GAT pretraining predicts next-interaction correctness"] },
+    { "dot": "violet", "title": "Tutor learning loop", "items": ["Qwen2.5-1.5B-Instruct generates tutoring action + response", "PPO or GRPO learns from simulated outcomes", "Judge scores action fit, response quality, and critical errors"] },
+    { "dot": "emerald", "title": "Saved outputs", "items": ["LoRA adapter and policy projection checkpoint", "Episode metrics record responses, mastery, rewards, and judge scores", "Experiment settings live in configs/config.yaml"] }
+  ]
+}

@@ -67,7 +67,7 @@ llm_judge:
   critical_error_penalty: 0.05
 ppo:
   seed: 42
-  episodes: 500
+  episodes: 300
   episode_steps: 5
   ppo_epochs: 2
   learning_rate: 0.00001

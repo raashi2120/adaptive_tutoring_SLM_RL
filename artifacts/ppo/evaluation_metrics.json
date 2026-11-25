@@ -1,0 +1,538 @@
+{
+  "algorithm": "ppo",
+  "evaluation": "simulated rollouts from held-out test-split learner histories",
+  "episodes": 24,
+  "mean_simulator_reward": 0.21192826858151667,
+  "mean_mastery_gain": 0.21192826858151667,
+  "mean_quiz_accuracy": 0.7333333333333334,
+  "learners": [
+    {
+      "learner_id": "learner_003",
+      "history_length": 33,
+      "mastery_start": 0.2466,
+      "mastery_end": 0.5452116739481601,
+      "mastery_gain": 0.29861167394816,
+      "total_simulator_reward": 0.29861167394816,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Practice"
+      ],
+      "quiz_outcomes": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_013",
+      "history_length": 47,
+      "mastery_start": 0.4865,
+      "mastery_end": 0.6829819592319999,
+      "mastery_gain": 0.1964819592319999,
+      "total_simulator_reward": 0.1964819592319999,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Practice",
+        "Hint"
+      ],
+      "quiz_outcomes": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_017",
+      "history_length": 41,
+      "mastery_start": 0.607,
+      "mastery_end": 0.7973149622272,
+      "mastery_gain": 0.1903149622272,
+      "total_simulator_reward": 0.1903149622272,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Practice",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_023",
+      "history_length": 42,
+      "mastery_start": 0.4588,
+      "mastery_end": 0.72088258920448,
+      "mastery_gain": 0.26208258920448,
+      "total_simulator_reward": 0.26208258920448,
+      "actions": [
+        "Quiz",
+        "Practice",
+        "Quiz",
+        "Feedback",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_034",
+      "history_length": 48,
+      "mastery_start": 0.0717,
+      "mastery_end": 0.08056735107575999,
+      "mastery_gain": 0.008867351075759991,
+      "total_simulator_reward": 0.008867351075759991,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_036",
+      "history_length": 36,
+      "mastery_start": 0.34,
+      "mastery_end": 0.6516969349120001,
+      "mastery_gain": 0.31169693491200007,
+      "total_simulator_reward": 0.31169693491200007,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_043",
+      "history_length": 20,
+      "mastery_start": 0.5442,
+      "mastery_end": 0.75945979232256,
+      "mastery_gain": 0.21525979232255998,
+      "total_simulator_reward": 0.21525979232255998,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_046",
+      "history_length": 48,
+      "mastery_start": 0.1792,
+      "mastery_end": 0.18704048450176003,
+      "mastery_gain": 0.007840484501760031,
+      "total_simulator_reward": 0.007840484501760031,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_048",
+      "history_length": 28,
+      "mastery_start": 0.2857,
+      "mastery_end": 0.62304109182976,
+      "mastery_gain": 0.33734109182975996,
+      "total_simulator_reward": 0.33734109182975996,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_051",
+      "history_length": 41,
+      "mastery_start": 0.247,
+      "mastery_end": 0.36280553503359997,
+      "mastery_gain": 0.11580553503359997,
+      "total_simulator_reward": 0.11580553503359997,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_052",
+      "history_length": 42,
+      "mastery_start": 0.1268,
+      "mastery_end": 0.36869941336064,
+      "mastery_gain": 0.24189941336064,
+      "total_simulator_reward": 0.24189941336064,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_053",
+      "history_length": 20,
+      "mastery_start": 0.4439,
+      "mastery_end": 0.65650469261312,
+      "mastery_gain": 0.21260469261311993,
+      "total_simulator_reward": 0.21260469261311993,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_067",
+      "history_length": 27,
+      "mastery_start": 0.5123,
+      "mastery_end": 0.6987544301158399,
+      "mastery_gain": 0.18645443011583995,
+      "total_simulator_reward": 0.18645443011583995,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_074",
+      "history_length": 45,
+      "mastery_start": 0.2431,
+      "mastery_end": 0.45278124825088,
+      "mastery_gain": 0.20968124825088,
+      "total_simulator_reward": 0.20968124825088,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_085",
+      "history_length": 34,
+      "mastery_start": 0.4407,
+      "mastery_end": 0.59564084046336,
+      "mastery_gain": 0.15494084046335999,
+      "total_simulator_reward": 0.15494084046335999,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_088",
+      "history_length": 38,
+      "mastery_start": 0.1266,
+      "mastery_end": 0.5390789438668799,
+      "mastery_gain": 0.41247894386687994,
+      "total_simulator_reward": 0.41247894386687994,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_094",
+      "history_length": 31,
+      "mastery_start": 0.1022,
+      "mastery_end": 0.24027464721535996,
+      "mastery_gain": 0.13807464721535995,
+      "total_simulator_reward": 0.13807464721535995,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_095",
+      "history_length": 26,
+      "mastery_start": 0.6197,
+      "mastery_end": 0.7993035520409599,
+      "mastery_gain": 0.1796035520409599,
+      "total_simulator_reward": 0.1796035520409599,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_104",
+      "history_length": 42,
+      "mastery_start": 0.2422,
+      "mastery_end": 0.35874373764735995,
+      "mastery_gain": 0.11654373764735995,
+      "total_simulator_reward": 0.11654373764735995,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "learner_id": "learner_108",
+      "history_length": 29,
+      "mastery_start": 0.3689,
+      "mastery_end": 0.66694838730752,
+      "mastery_gain": 0.29804838730752004,
+      "total_simulator_reward": 0.29804838730752004,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Quiz"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_131",
+      "history_length": 32,
+      "mastery_start": 0.5293,
+      "mastery_end": 0.60168999381184,
+      "mastery_gain": 0.07238999381183997,
+      "total_simulator_reward": 0.07238999381183997,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_141",
+      "history_length": 26,
+      "mastery_start": 0.2335,
+      "mastery_end": 0.5265435117568,
+      "mastery_gain": 0.2930435117568,
+      "total_simulator_reward": 0.2930435117568,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_142",
+      "history_length": 43,
+      "mastery_start": 0.1727,
+      "mastery_end": 0.56340738523136,
+      "mastery_gain": 0.39070738523136006,
+      "total_simulator_reward": 0.39070738523136006,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "learner_id": "learner_151",
+      "history_length": 26,
+      "mastery_start": 0.384,
+      "mastery_end": 0.6195052879872001,
+      "mastery_gain": 0.23550528798720005,
+      "total_simulator_reward": 0.23550528798720005,
+      "actions": [
+        "Quiz",
+        "Quiz",
+        "Feedback",
+        "Feedback",
+        "Feedback"
+      ],
+      "quiz_outcomes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

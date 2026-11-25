@@ -1,0 +1,46 @@
+Evaluating PPO on cuda using held-out test learners.
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   1%|1         | 5/338 [00:00<00:07, 42.52it/s]
+Loading weights:   4%|4         | 14/338 [00:00<00:05, 57.36it/s]
+Loading weights:   6%|5         | 20/338 [00:00<00:08, 39.38it/s]
+Loading weights:   7%|7         | 25/338 [00:00<00:07, 41.02it/s]
+Loading weights:   9%|8         | 30/338 [00:00<00:07, 41.76it/s]
+Loading weights:  12%|#1        | 39/338 [00:00<00:05, 52.48it/s]
+Loading weights:  13%|#3        | 45/338 [00:01<00:07, 39.16it/s]
+Loading weights:  17%|#6        | 57/338 [00:01<00:05, 54.88it/s]
+Loading weights:  19%|#8        | 64/338 [00:01<00:05, 47.63it/s]
+Loading weights:  21%|##1       | 72/338 [00:01<00:05, 51.39it/s]
+Loading weights:  23%|##3       | 78/338 [00:01<00:05, 47.15it/s]
+Loading weights:  25%|##5       | 85/338 [00:01<00:04, 51.18it/s]
+Loading weights:  28%|##7       | 94/338 [00:01<00:04, 59.26it/s]
+Loading weights:  33%|###2      | 111/338 [00:01<00:02, 83.99it/s]
+Loading weights:  36%|###5      | 120/338 [00:02<00:02, 72.78it/s]
+Loading weights:  38%|###7      | 128/338 [00:02<00:03, 66.15it/s]
+Loading weights:  40%|####      | 136/338 [00:02<00:03, 61.52it/s]
+Loading weights: 100%|##########| 338/338 [00:02<00:00, 136.61it/s]
+Test learner 1/24 (learner_003): reward=0.2986, mastery gain=0.2986
+Test learner 2/24 (learner_013): reward=0.1965, mastery gain=0.1965
+Test learner 3/24 (learner_017): reward=0.1903, mastery gain=0.1903
+Test learner 4/24 (learner_023): reward=0.2621, mastery gain=0.2621
+Test learner 5/24 (learner_034): reward=0.0089, mastery gain=0.0089
+Test learner 6/24 (learner_036): reward=0.3117, mastery gain=0.3117
+Test learner 7/24 (learner_043): reward=0.2153, mastery gain=0.2153
+Test learner 8/24 (learner_046): reward=0.0078, mastery gain=0.0078
+Test learner 9/24 (learner_048): reward=0.3373, mastery gain=0.3373
+Test learner 10/24 (learner_051): reward=0.1158, mastery gain=0.1158
+Test learner 11/24 (learner_052): reward=0.2419, mastery gain=0.2419
+Test learner 12/24 (learner_053): reward=0.2126, mastery gain=0.2126
+Test learner 13/24 (learner_067): reward=0.1865, mastery gain=0.1865
+Test learner 14/24 (learner_074): reward=0.2097, mastery gain=0.2097
+Test learner 15/24 (learner_085): reward=0.1549, mastery gain=0.1549
+Test learner 16/24 (learner_088): reward=0.4125, mastery gain=0.4125
+Test learner 17/24 (learner_094): reward=0.1381, mastery gain=0.1381
+Test learner 18/24 (learner_095): reward=0.1796, mastery gain=0.1796
+Test learner 19/24 (learner_104): reward=0.1165, mastery gain=0.1165
+Test learner 20/24 (learner_108): reward=0.2980, mastery gain=0.2980
+Test learner 21/24 (learner_131): reward=0.0724, mastery gain=0.0724
+Test learner 22/24 (learner_141): reward=0.2930, mastery gain=0.2930
+Test learner 23/24 (learner_142): reward=0.3907, mastery gain=0.3907
+Test learner 24/24 (learner_151): reward=0.2355, mastery gain=0.2355
+Evaluation complete: C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\artifacts\ppo\evaluation_metrics.json

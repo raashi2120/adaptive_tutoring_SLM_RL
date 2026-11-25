@@ -1,0 +1,901 @@
+Gemini judge enabled.
+Using CUDA: NVIDIA RTX A4000
+Loaded KG snapshot from C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\artifacts\kg_snapshot.json
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|3         | 12/338 [00:00<00:03, 87.25it/s]
+Loading weights:   6%|6         | 21/338 [00:00<00:04, 65.40it/s]
+Loading weights:   8%|8         | 28/338 [00:00<00:05, 59.17it/s]
+Loading weights:  11%|#         | 37/338 [00:00<00:04, 66.85it/s]
+Loading weights:  13%|#3        | 44/338 [00:00<00:05, 51.52it/s]
+Loading weights:  15%|#4        | 50/338 [00:01<00:08, 35.42it/s]
+Loading weights:  17%|#7        | 58/338 [00:01<00:07, 39.60it/s]
+Loading weights:  19%|#8        | 63/338 [00:01<00:07, 36.95it/s]
+Loading weights:  20%|##        | 69/338 [00:01<00:07, 37.15it/s]
+Loading weights:  23%|##2       | 77/338 [00:01<00:06, 40.83it/s]
+Loading weights:  25%|##4       | 83/338 [00:01<00:05, 44.20it/s]
+Loading weights:  27%|##6       | 91/338 [00:01<00:04, 49.99it/s]
+Loading weights: 100%|##########| 338/338 [00:02<00:00, 166.69it/s]
+GPU memory: allocated=2981.3 MiB, reserved=3158.0 MiB, peak allocated=2981.3 MiB, peak reserved=3158.0 MiB
+Episode 1/300: choosing learner state...
+Episode 1/300: turn 1/5, sampling 4 candidates...
+Episode 1/300: turn 1, candidate 1/4 generating.
+Episode 1/300: turn 1, candidate 1/4 complete.
+Episode 1/300: turn 1, candidate 2/4 generating.
+Episode 1/300: turn 1, candidate 2/4 complete.
+Episode 1/300: turn 1, candidate 3/4 generating.
+Episode 1/300: turn 1, candidate 3/4 complete.
+Episode 1/300: turn 1, candidate 4/4 generating.
+Episode 1/300: turn 1, candidate 4/4 complete.
+Episode 1/300: turn 2/5, sampling 4 candidates...
+Episode 1/300: turn 2, candidate 1/4 generating.
+Episode 1/300: turn 2, candidate 1/4 complete.
+Episode 1/300: turn 2, candidate 2/4 generating.
+Episode 1/300: turn 2, candidate 2/4 complete.
+Episode 1/300: turn 2, candidate 3/4 generating.
+Episode 1/300: turn 2, candidate 3/4 complete.
+Episode 1/300: turn 2, candidate 4/4 generating.
+Episode 1/300: turn 2, candidate 4/4 complete.
+Episode 1/300: turn 3/5, sampling 4 candidates...
+Episode 1/300: turn 3, candidate 1/4 generating.
+Episode 1/300: turn 3, candidate 1/4 complete.
+Episode 1/300: turn 3, candidate 2/4 generating.
+Episode 1/300: turn 3, candidate 2/4 complete.
+Episode 1/300: turn 3, candidate 3/4 generating.
+Episode 1/300: turn 3, candidate 3/4 complete.
+Episode 1/300: turn 3, candidate 4/4 generating.
+Episode 1/300: turn 3, candidate 4/4 complete.
+Episode 1/300: turn 4/5, sampling 4 candidates...
+Episode 1/300: turn 4, candidate 1/4 generating.
+Episode 1/300: turn 4, candidate 1/4 complete.
+Episode 1/300: turn 4, candidate 2/4 generating.
+Episode 1/300: turn 4, candidate 2/4 complete.
+Episode 1/300: turn 4, candidate 3/4 generating.
+Episode 1/300: turn 4, candidate 3/4 complete.
+Episode 1/300: turn 4, candidate 4/4 generating.
+Episode 1/300: turn 4, candidate 4/4 complete.
+Episode 1/300: turn 5/5, sampling 4 candidates...
+Episode 1/300: turn 5, candidate 1/4 generating.
+Episode 1/300: turn 5, candidate 1/4 complete.
+Episode 1/300: turn 5, candidate 2/4 generating.
+Episode 1/300: turn 5, candidate 2/4 complete.
+Episode 1/300: turn 5, candidate 3/4 generating.
+Episode 1/300: turn 5, candidate 3/4 complete.
+Episode 1/300: turn 5, candidate 4/4 generating.
+Episode 1/300: turn 5, candidate 4/4 complete.
+Episode 1/300: rollout complete; running 2 GRPO updates...
+Episode 1/300: GRPO update 1/2...
+Episode 1/300: GRPO update 2/2...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Episode 1/300 complete; reward=0.2499; GPU memory: allocated=3105.6 MiB, reserved=12808.0 MiB, peak allocated=11991.1 MiB, peak reserved=12808.0 MiB; elapsed=117.7s
+Episode 2/300: choosing learner state...
+Episode 2/300: turn 1/5, sampling 4 candidates...
+Episode 2/300: turn 1, candidate 1/4 generating.
+Episode 2/300: turn 1, candidate 1/4 complete.
+Episode 2/300: turn 1, candidate 2/4 generating.
+Episode 2/300: turn 1, candidate 2/4 complete.
+Episode 2/300: turn 1, candidate 3/4 generating.
+Episode 2/300: turn 1, candidate 3/4 complete.
+Episode 2/300: turn 1, candidate 4/4 generating.
+Episode 2/300: turn 1, candidate 4/4 complete.
+Episode 2/300: turn 2/5, sampling 4 candidates...
+Episode 2/300: turn 2, candidate 1/4 generating.
+Episode 2/300: turn 2, candidate 1/4 complete.
+Episode 2/300: turn 2, candidate 2/4 generating.
+Episode 2/300: turn 2, candidate 2/4 complete.
+Episode 2/300: turn 2, candidate 3/4 generating.
+Episode 2/300: turn 2, candidate 3/4 complete.
+Episode 2/300: turn 2, candidate 4/4 generating.
+Episode 2/300: turn 2, candidate 4/4 complete.
+Episode 2/300: turn 3/5, sampling 4 candidates...
+Episode 2/300: turn 3, candidate 1/4 generating.
+Episode 2/300: turn 3, candidate 1/4 complete.
+Episode 2/300: turn 3, candidate 2/4 generating.
+Episode 2/300: turn 3, candidate 2/4 complete.
+Episode 2/300: turn 3, candidate 3/4 generating.
+Episode 2/300: turn 3, candidate 3/4 complete.
+Episode 2/300: turn 3, candidate 4/4 generating.
+Episode 2/300: turn 3, candidate 4/4 complete.
+Episode 2/300: turn 4/5, sampling 4 candidates...
+Episode 2/300: turn 4, candidate 1/4 generating.
+Episode 2/300: turn 4, candidate 1/4 complete.
+Episode 2/300: turn 4, candidate 2/4 generating.
+Episode 2/300: turn 4, candidate 2/4 complete.
+Episode 2/300: turn 4, candidate 3/4 generating.
+Episode 2/300: turn 4, candidate 3/4 complete.
+Episode 2/300: turn 4, candidate 4/4 generating.
+Episode 2/300: turn 4, candidate 4/4 complete.
+Episode 2/300: turn 5/5, sampling 4 candidates...
+Episode 2/300: turn 5, candidate 1/4 generating.
+Episode 2/300: turn 5, candidate 1/4 complete.
+Episode 2/300: turn 5, candidate 2/4 generating.
+Episode 2/300: turn 5, candidate 2/4 complete.
+Episode 2/300: turn 5, candidate 3/4 generating.
+Episode 2/300: turn 5, candidate 3/4 complete.
+Episode 2/300: turn 5, candidate 4/4 generating.
+Episode 2/300: turn 5, candidate 4/4 complete.
+Episode 2/300: rollout complete; running 2 GRPO updates...
+Episode 2/300: GRPO update 1/2...
+Episode 2/300: GRPO update 2/2...
+Episode 2/300 complete; reward=0.2521; GPU memory: allocated=3105.6 MiB, reserved=14164.0 MiB, peak allocated=12040.7 MiB, peak reserved=14164.0 MiB; elapsed=121.3s
+Episode 3/300: choosing learner state...
+Episode 3/300: turn 1/5, sampling 4 candidates...
+Episode 3/300: turn 1, candidate 1/4 generating.
+Episode 3/300: turn 1, candidate 1/4 complete.
+Episode 3/300: turn 1, candidate 2/4 generating.
+Episode 3/300: turn 1, candidate 2/4 complete.
+Episode 3/300: turn 1, candidate 3/4 generating.
+Episode 3/300: turn 1, candidate 3/4 complete.
+Episode 3/300: turn 1, candidate 4/4 generating.
+Episode 3/300: turn 1, candidate 4/4 complete.
+Episode 3/300: turn 2/5, sampling 4 candidates...
+Episode 3/300: turn 2, candidate 1/4 generating.
+Episode 3/300: turn 2, candidate 1/4 complete.
+Episode 3/300: turn 2, candidate 2/4 generating.
+Episode 3/300: turn 2, candidate 2/4 complete.
+Episode 3/300: turn 2, candidate 3/4 generating.
+Episode 3/300: turn 2, candidate 3/4 complete.
+Episode 3/300: turn 2, candidate 4/4 generating.
+Episode 3/300: turn 2, candidate 4/4 complete.
+Episode 3/300: turn 3/5, sampling 4 candidates...
+Episode 3/300: turn 3, candidate 1/4 generating.
+Episode 3/300: turn 3, candidate 1/4 complete.
+Episode 3/300: turn 3, candidate 2/4 generating.
+Episode 3/300: turn 3, candidate 2/4 complete.
+Episode 3/300: turn 3, candidate 3/4 generating.
+Episode 3/300: turn 3, candidate 3/4 complete.
+Episode 3/300: turn 3, candidate 4/4 generating.
+Episode 3/300: turn 3, candidate 4/4 complete.
+Episode 3/300: turn 4/5, sampling 4 candidates...
+Episode 3/300: turn 4, candidate 1/4 generating.
+Episode 3/300: turn 4, candidate 1/4 complete.
+Episode 3/300: turn 4, candidate 2/4 generating.
+Episode 3/300: turn 4, candidate 2/4 complete.
+Episode 3/300: turn 4, candidate 3/4 generating.
+Episode 3/300: turn 4, candidate 3/4 complete.
+Episode 3/300: turn 4, candidate 4/4 generating.
+Episode 3/300: turn 4, candidate 4/4 complete.
+Episode 3/300: turn 5/5, sampling 4 candidates...
+Episode 3/300: turn 5, candidate 1/4 generating.
+Episode 3/300: turn 5, candidate 1/4 complete.
+Episode 3/300: turn 5, candidate 2/4 generating.
+Episode 3/300: turn 5, candidate 2/4 complete.
+Episode 3/300: turn 5, candidate 3/4 generating.
+Episode 3/300: turn 5, candidate 3/4 complete.
+Episode 3/300: turn 5, candidate 4/4 generating.
+Episode 3/300: turn 5, candidate 4/4 complete.
+Episode 3/300: rollout complete; running 2 GRPO updates...
+Episode 3/300: GRPO update 1/2...
+Episode 3/300: GRPO update 2/2...
+Episode 3/300 complete; reward=0.3029; GPU memory: allocated=3105.6 MiB, reserved=14168.0 MiB, peak allocated=12016.3 MiB, peak reserved=14168.0 MiB; elapsed=118.4s
+Episode 4/300: choosing learner state...
+Episode 4/300: turn 1/5, sampling 4 candidates...
+Episode 4/300: turn 1, candidate 1/4 generating.
+Episode 4/300: turn 1, candidate 1/4 complete.
+Episode 4/300: turn 1, candidate 2/4 generating.
+Episode 4/300: turn 1, candidate 2/4 complete.
+Episode 4/300: turn 1, candidate 3/4 generating.
+Episode 4/300: turn 1, candidate 3/4 complete.
+Episode 4/300: turn 1, candidate 4/4 generating.
+Episode 4/300: turn 1, candidate 4/4 complete.
+Episode 4/300: turn 2/5, sampling 4 candidates...
+Episode 4/300: turn 2, candidate 1/4 generating.
+Episode 4/300: turn 2, candidate 1/4 complete.
+Episode 4/300: turn 2, candidate 2/4 generating.
+Episode 4/300: turn 2, candidate 2/4 complete.
+Episode 4/300: turn 2, candidate 3/4 generating.
+Episode 4/300: turn 2, candidate 3/4 complete.
+Episode 4/300: turn 2, candidate 4/4 generating.
+Episode 4/300: turn 2, candidate 4/4 complete.
+Episode 4/300: turn 3/5, sampling 4 candidates...
+Episode 4/300: turn 3, candidate 1/4 generating.
+Episode 4/300: turn 3, candidate 1/4 complete.
+Episode 4/300: turn 3, candidate 2/4 generating.
+Episode 4/300: turn 3, candidate 2/4 complete.
+Episode 4/300: turn 3, candidate 3/4 generating.
+Episode 4/300: turn 3, candidate 3/4 complete.
+Episode 4/300: turn 3, candidate 4/4 generating.
+Episode 4/300: turn 3, candidate 4/4 complete.
+Episode 4/300: turn 4/5, sampling 4 candidates...
+Episode 4/300: turn 4, candidate 1/4 generating.
+Episode 4/300: turn 4, candidate 1/4 complete.
+Episode 4/300: turn 4, candidate 2/4 generating.
+Episode 4/300: turn 4, candidate 2/4 complete.
+Episode 4/300: turn 4, candidate 3/4 generating.
+Episode 4/300: turn 4, candidate 3/4 complete.
+Episode 4/300: turn 4, candidate 4/4 generating.
+Episode 4/300: turn 4, candidate 4/4 complete.
+Episode 4/300: turn 5/5, sampling 4 candidates...
+Episode 4/300: turn 5, candidate 1/4 generating.
+Episode 4/300: turn 5, candidate 1/4 complete.
+Episode 4/300: turn 5, candidate 2/4 generating.
+Episode 4/300: turn 5, candidate 2/4 complete.
+Episode 4/300: turn 5, candidate 3/4 generating.
+Episode 4/300: turn 5, candidate 3/4 complete.
+Episode 4/300: turn 5, candidate 4/4 generating.
+Episode 4/300: turn 5, candidate 4/4 complete.
+Episode 4/300: rollout complete; running 2 GRPO updates...
+Episode 4/300: GRPO update 1/2...
+Episode 4/300: GRPO update 2/2...
+Episode 4/300 complete; reward=0.4033; GPU memory: allocated=3105.6 MiB, reserved=15536.0 MiB, peak allocated=12117.8 MiB, peak reserved=15536.0 MiB; elapsed=117.4s
+Episode 5/300: choosing learner state...
+Episode 5/300: turn 1/5, sampling 4 candidates...
+Episode 5/300: turn 1, candidate 1/4 generating.
+Episode 5/300: turn 1, candidate 1/4 complete.
+Episode 5/300: turn 1, candidate 2/4 generating.
+Episode 5/300: turn 1, candidate 2/4 complete.
+Episode 5/300: turn 1, candidate 3/4 generating.
+Episode 5/300: turn 1, candidate 3/4 complete.
+Episode 5/300: turn 1, candidate 4/4 generating.
+Episode 5/300: turn 1, candidate 4/4 complete.
+Episode 5/300: turn 2/5, sampling 4 candidates...
+Episode 5/300: turn 2, candidate 1/4 generating.
+Episode 5/300: turn 2, candidate 1/4 complete.
+Episode 5/300: turn 2, candidate 2/4 generating.
+Episode 5/300: turn 2, candidate 2/4 complete.
+Episode 5/300: turn 2, candidate 3/4 generating.
+Episode 5/300: turn 2, candidate 3/4 complete.
+Episode 5/300: turn 2, candidate 4/4 generating.
+Episode 5/300: turn 2, candidate 4/4 complete.
+Episode 5/300: turn 3/5, sampling 4 candidates...
+Episode 5/300: turn 3, candidate 1/4 generating.
+Episode 5/300: turn 3, candidate 1/4 complete.
+Episode 5/300: turn 3, candidate 2/4 generating.
+Episode 5/300: turn 3, candidate 2/4 complete.
+Episode 5/300: turn 3, candidate 3/4 generating.
+Episode 5/300: turn 3, candidate 3/4 complete.
+Episode 5/300: turn 3, candidate 4/4 generating.
+Episode 5/300: turn 3, candidate 4/4 complete.
+Episode 5/300: turn 4/5, sampling 4 candidates...
+Episode 5/300: turn 4, candidate 1/4 generating.
+Episode 5/300: turn 4, candidate 1/4 complete.
+Episode 5/300: turn 4, candidate 2/4 generating.
+Episode 5/300: turn 4, candidate 2/4 complete.
+Episode 5/300: turn 4, candidate 3/4 generating.
+Episode 5/300: turn 4, candidate 3/4 complete.
+Episode 5/300: turn 4, candidate 4/4 generating.
+Episode 5/300: turn 4, candidate 4/4 complete.
+Episode 5/300: turn 5/5, sampling 4 candidates...
+Episode 5/300: turn 5, candidate 1/4 generating.
+Episode 5/300: turn 5, candidate 1/4 complete.
+Episode 5/300: turn 5, candidate 2/4 generating.
+Episode 5/300: turn 5, candidate 2/4 complete.
+Episode 5/300: turn 5, candidate 3/4 generating.
+Episode 5/300: turn 5, candidate 3/4 complete.
+Episode 5/300: turn 5, candidate 4/4 generating.
+Episode 5/300: turn 5, candidate 4/4 complete.
+Episode 5/300: rollout complete; running 2 GRPO updates...
+Episode 5/300: GRPO update 1/2...
+Episode 5/300: GRPO update 2/2...
+Episode 5/300 complete; reward=-0.0160; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=11776.5 MiB, peak reserved=15540.0 MiB; elapsed=116.4s
+Episode 6/300: choosing learner state...
+Episode 6/300: turn 1/5, sampling 4 candidates...
+Episode 6/300: turn 1, candidate 1/4 generating.
+Episode 6/300: turn 1, candidate 1/4 complete.
+Episode 6/300: turn 1, candidate 2/4 generating.
+Episode 6/300: turn 1, candidate 2/4 complete.
+Episode 6/300: turn 1, candidate 3/4 generating.
+Episode 6/300: turn 1, candidate 3/4 complete.
+Episode 6/300: turn 1, candidate 4/4 generating.
+Episode 6/300: turn 1, candidate 4/4 complete.
+Episode 6/300: turn 2/5, sampling 4 candidates...
+Episode 6/300: turn 2, candidate 1/4 generating.
+Episode 6/300: turn 2, candidate 1/4 complete.
+Episode 6/300: turn 2, candidate 2/4 generating.
+Episode 6/300: turn 2, candidate 2/4 complete.
+Episode 6/300: turn 2, candidate 3/4 generating.
+Episode 6/300: turn 2, candidate 3/4 complete.
+Episode 6/300: turn 2, candidate 4/4 generating.
+Episode 6/300: turn 2, candidate 4/4 complete.
+Episode 6/300: turn 3/5, sampling 4 candidates...
+Episode 6/300: turn 3, candidate 1/4 generating.
+Episode 6/300: turn 3, candidate 1/4 complete.
+Episode 6/300: turn 3, candidate 2/4 generating.
+Episode 6/300: turn 3, candidate 2/4 complete.
+Episode 6/300: turn 3, candidate 3/4 generating.
+Episode 6/300: turn 3, candidate 3/4 complete.
+Episode 6/300: turn 3, candidate 4/4 generating.
+Episode 6/300: turn 3, candidate 4/4 complete.
+Episode 6/300: turn 4/5, sampling 4 candidates...
+Episode 6/300: turn 4, candidate 1/4 generating.
+Episode 6/300: turn 4, candidate 1/4 complete.
+Episode 6/300: turn 4, candidate 2/4 generating.
+Episode 6/300: turn 4, candidate 2/4 complete.
+Episode 6/300: turn 4, candidate 3/4 generating.
+Episode 6/300: turn 4, candidate 3/4 complete.
+Episode 6/300: turn 4, candidate 4/4 generating.
+Episode 6/300: turn 4, candidate 4/4 complete.
+Episode 6/300: turn 5/5, sampling 4 candidates...
+Episode 6/300: turn 5, candidate 1/4 generating.
+Episode 6/300: turn 5, candidate 1/4 complete.
+Episode 6/300: turn 5, candidate 2/4 generating.
+Episode 6/300: turn 5, candidate 2/4 complete.
+Episode 6/300: turn 5, candidate 3/4 generating.
+Episode 6/300: turn 5, candidate 3/4 complete.
+Episode 6/300: turn 5, candidate 4/4 generating.
+Episode 6/300: turn 5, candidate 4/4 complete.
+Episode 6/300: rollout complete; running 2 GRPO updates...
+Episode 6/300: GRPO update 1/2...
+Episode 6/300: GRPO update 2/2...
+Episode 6/300 complete; reward=0.2643; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=11939.7 MiB, peak reserved=15540.0 MiB; elapsed=118.0s
+Episode 7/300: choosing learner state...
+Episode 7/300: turn 1/5, sampling 4 candidates...
+Episode 7/300: turn 1, candidate 1/4 generating.
+Episode 7/300: turn 1, candidate 1/4 complete.
+Episode 7/300: turn 1, candidate 2/4 generating.
+Episode 7/300: turn 1, candidate 2/4 complete.
+Episode 7/300: turn 1, candidate 3/4 generating.
+Episode 7/300: turn 1, candidate 3/4 complete.
+Episode 7/300: turn 1, candidate 4/4 generating.
+Episode 7/300: turn 1, candidate 4/4 complete.
+Episode 7/300: turn 2/5, sampling 4 candidates...
+Episode 7/300: turn 2, candidate 1/4 generating.
+Episode 7/300: turn 2, candidate 1/4 complete.
+Episode 7/300: turn 2, candidate 2/4 generating.
+Episode 7/300: turn 2, candidate 2/4 complete.
+Episode 7/300: turn 2, candidate 3/4 generating.
+Episode 7/300: turn 2, candidate 3/4 complete.
+Episode 7/300: turn 2, candidate 4/4 generating.
+Episode 7/300: turn 2, candidate 4/4 complete.
+Episode 7/300: turn 3/5, sampling 4 candidates...
+Episode 7/300: turn 3, candidate 1/4 generating.
+Episode 7/300: turn 3, candidate 1/4 complete.
+Episode 7/300: turn 3, candidate 2/4 generating.
+Episode 7/300: turn 3, candidate 2/4 complete.
+Episode 7/300: turn 3, candidate 3/4 generating.
+Episode 7/300: turn 3, candidate 3/4 complete.
+Episode 7/300: turn 3, candidate 4/4 generating.
+Episode 7/300: turn 3, candidate 4/4 complete.
+Episode 7/300: turn 4/5, sampling 4 candidates...
+Episode 7/300: turn 4, candidate 1/4 generating.
+Episode 7/300: turn 4, candidate 1/4 complete.
+Episode 7/300: turn 4, candidate 2/4 generating.
+Episode 7/300: turn 4, candidate 2/4 complete.
+Episode 7/300: turn 4, candidate 3/4 generating.
+Episode 7/300: turn 4, candidate 3/4 complete.
+Episode 7/300: turn 4, candidate 4/4 generating.
+Episode 7/300: turn 4, candidate 4/4 complete.
+Episode 7/300: turn 5/5, sampling 4 candidates...
+Episode 7/300: turn 5, candidate 1/4 generating.
+Episode 7/300: turn 5, candidate 1/4 complete.
+Episode 7/300: turn 5, candidate 2/4 generating.
+Episode 7/300: turn 5, candidate 2/4 complete.
+Episode 7/300: turn 5, candidate 3/4 generating.
+Episode 7/300: turn 5, candidate 3/4 complete.
+Episode 7/300: turn 5, candidate 4/4 generating.
+Episode 7/300: turn 5, candidate 4/4 complete.
+Episode 7/300: rollout complete; running 2 GRPO updates...
+Episode 7/300: GRPO update 1/2...
+Episode 7/300: GRPO update 2/2...
+Episode 7/300 complete; reward=0.3271; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=12068.2 MiB, peak reserved=15540.0 MiB; elapsed=121.2s
+Episode 8/300: choosing learner state...
+Episode 8/300: turn 1/5, sampling 4 candidates...
+Episode 8/300: turn 1, candidate 1/4 generating.
+Episode 8/300: turn 1, candidate 1/4 complete.
+Episode 8/300: turn 1, candidate 2/4 generating.
+Episode 8/300: turn 1, candidate 2/4 complete.
+Episode 8/300: turn 1, candidate 3/4 generating.
+Episode 8/300: turn 1, candidate 3/4 complete.
+Episode 8/300: turn 1, candidate 4/4 generating.
+Episode 8/300: turn 1, candidate 4/4 complete.
+Episode 8/300: turn 2/5, sampling 4 candidates...
+Episode 8/300: turn 2, candidate 1/4 generating.
+Episode 8/300: turn 2, candidate 1/4 complete.
+Episode 8/300: turn 2, candidate 2/4 generating.
+Episode 8/300: turn 2, candidate 2/4 complete.
+Episode 8/300: turn 2, candidate 3/4 generating.
+Episode 8/300: turn 2, candidate 3/4 complete.
+Episode 8/300: turn 2, candidate 4/4 generating.
+Episode 8/300: turn 2, candidate 4/4 complete.
+Episode 8/300: turn 3/5, sampling 4 candidates...
+Episode 8/300: turn 3, candidate 1/4 generating.
+Episode 8/300: turn 3, candidate 1/4 complete.
+Episode 8/300: turn 3, candidate 2/4 generating.
+Episode 8/300: turn 3, candidate 2/4 complete.
+Episode 8/300: turn 3, candidate 3/4 generating.
+Episode 8/300: turn 3, candidate 3/4 complete.
+Episode 8/300: turn 3, candidate 4/4 generating.
+Episode 8/300: turn 3, candidate 4/4 complete.
+Episode 8/300: turn 4/5, sampling 4 candidates...
+Episode 8/300: turn 4, candidate 1/4 generating.
+Episode 8/300: turn 4, candidate 1/4 complete.
+Episode 8/300: turn 4, candidate 2/4 generating.
+Episode 8/300: turn 4, candidate 2/4 complete.
+Episode 8/300: turn 4, candidate 3/4 generating.
+Episode 8/300: turn 4, candidate 3/4 complete.
+Episode 8/300: turn 4, candidate 4/4 generating.
+Episode 8/300: turn 4, candidate 4/4 complete.
+Episode 8/300: turn 5/5, sampling 4 candidates...
+Episode 8/300: turn 5, candidate 1/4 generating.
+Episode 8/300: turn 5, candidate 1/4 complete.
+Episode 8/300: turn 5, candidate 2/4 generating.
+Episode 8/300: turn 5, candidate 2/4 complete.
+Episode 8/300: turn 5, candidate 3/4 generating.
+Episode 8/300: turn 5, candidate 3/4 complete.
+Episode 8/300: turn 5, candidate 4/4 generating.
+Episode 8/300: turn 5, candidate 4/4 complete.
+Episode 8/300: rollout complete; running 2 GRPO updates...
+Episode 8/300: GRPO update 1/2...
+Episode 8/300: GRPO update 2/2...
+Episode 8/300 complete; reward=0.0060; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=12089.2 MiB, peak reserved=15540.0 MiB; elapsed=118.7s
+Episode 9/300: choosing learner state...
+Episode 9/300: turn 1/5, sampling 4 candidates...
+Episode 9/300: turn 1, candidate 1/4 generating.
+Episode 9/300: turn 1, candidate 1/4 complete.
+Episode 9/300: turn 1, candidate 2/4 generating.
+Episode 9/300: turn 1, candidate 2/4 complete.
+Episode 9/300: turn 1, candidate 3/4 generating.
+Episode 9/300: turn 1, candidate 3/4 complete.
+Episode 9/300: turn 1, candidate 4/4 generating.
+Episode 9/300: turn 1, candidate 4/4 complete.
+Episode 9/300: turn 2/5, sampling 4 candidates...
+Episode 9/300: turn 2, candidate 1/4 generating.
+Episode 9/300: turn 2, candidate 1/4 complete.
+Episode 9/300: turn 2, candidate 2/4 generating.
+Episode 9/300: turn 2, candidate 2/4 complete.
+Episode 9/300: turn 2, candidate 3/4 generating.
+Episode 9/300: turn 2, candidate 3/4 complete.
+Episode 9/300: turn 2, candidate 4/4 generating.
+Episode 9/300: turn 2, candidate 4/4 complete.
+Episode 9/300: turn 3/5, sampling 4 candidates...
+Episode 9/300: turn 3, candidate 1/4 generating.
+Episode 9/300: turn 3, candidate 1/4 complete.
+Episode 9/300: turn 3, candidate 2/4 generating.
+Episode 9/300: turn 3, candidate 2/4 complete.
+Episode 9/300: turn 3, candidate 3/4 generating.
+Episode 9/300: turn 3, candidate 3/4 complete.
+Episode 9/300: turn 3, candidate 4/4 generating.
+Episode 9/300: turn 3, candidate 4/4 complete.
+Episode 9/300: turn 4/5, sampling 4 candidates...
+Episode 9/300: turn 4, candidate 1/4 generating.
+Episode 9/300: turn 4, candidate 1/4 complete.
+Episode 9/300: turn 4, candidate 2/4 generating.
+Episode 9/300: turn 4, candidate 2/4 complete.
+Episode 9/300: turn 4, candidate 3/4 generating.
+Episode 9/300: turn 4, candidate 3/4 complete.
+Episode 9/300: turn 4, candidate 4/4 generating.
+Episode 9/300: turn 4, candidate 4/4 complete.
+Episode 9/300: turn 5/5, sampling 4 candidates...
+Episode 9/300: turn 5, candidate 1/4 generating.
+Episode 9/300: turn 5, candidate 1/4 complete.
+Episode 9/300: turn 5, candidate 2/4 generating.
+Episode 9/300: turn 5, candidate 2/4 complete.
+Episode 9/300: turn 5, candidate 3/4 generating.
+Episode 9/300: turn 5, candidate 3/4 complete.
+Episode 9/300: turn 5, candidate 4/4 generating.
+Episode 9/300: turn 5, candidate 4/4 complete.
+Episode 9/300: rollout complete; running 2 GRPO updates...
+Episode 9/300: GRPO update 1/2...
+Episode 9/300: GRPO update 2/2...
+Episode 9/300 complete; reward=0.3203; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=11618.5 MiB, peak reserved=15540.0 MiB; elapsed=114.7s
+Episode 10/300: choosing learner state...
+Episode 10/300: turn 1/5, sampling 4 candidates...
+Episode 10/300: turn 1, candidate 1/4 generating.
+Episode 10/300: turn 1, candidate 1/4 complete.
+Episode 10/300: turn 1, candidate 2/4 generating.
+Episode 10/300: turn 1, candidate 2/4 complete.
+Episode 10/300: turn 1, candidate 3/4 generating.
+Episode 10/300: turn 1, candidate 3/4 complete.
+Episode 10/300: turn 1, candidate 4/4 generating.
+Episode 10/300: turn 1, candidate 4/4 complete.
+Episode 10/300: turn 2/5, sampling 4 candidates...
+Episode 10/300: turn 2, candidate 1/4 generating.
+Episode 10/300: turn 2, candidate 1/4 complete.
+Episode 10/300: turn 2, candidate 2/4 generating.
+Episode 10/300: turn 2, candidate 2/4 complete.
+Episode 10/300: turn 2, candidate 3/4 generating.
+Episode 10/300: turn 2, candidate 3/4 complete.
+Episode 10/300: turn 2, candidate 4/4 generating.
+Episode 10/300: turn 2, candidate 4/4 complete.
+Episode 10/300: turn 3/5, sampling 4 candidates...
+Episode 10/300: turn 3, candidate 1/4 generating.
+Episode 10/300: turn 3, candidate 1/4 complete.
+Episode 10/300: turn 3, candidate 2/4 generating.
+Episode 10/300: turn 3, candidate 2/4 complete.
+Episode 10/300: turn 3, candidate 3/4 generating.
+Episode 10/300: turn 3, candidate 3/4 complete.
+Episode 10/300: turn 3, candidate 4/4 generating.
+Episode 10/300: turn 3, candidate 4/4 complete.
+Episode 10/300: turn 4/5, sampling 4 candidates...
+Episode 10/300: turn 4, candidate 1/4 generating.
+Episode 10/300: turn 4, candidate 1/4 complete.
+Episode 10/300: turn 4, candidate 2/4 generating.
+Episode 10/300: turn 4, candidate 2/4 complete.
+Episode 10/300: turn 4, candidate 3/4 generating.
+Episode 10/300: turn 4, candidate 3/4 complete.
+Episode 10/300: turn 4, candidate 4/4 generating.
+Episode 10/300: turn 4, candidate 4/4 complete.
+Episode 10/300: turn 5/5, sampling 4 candidates...
+Episode 10/300: turn 5, candidate 1/4 generating.
+Episode 10/300: turn 5, candidate 1/4 complete.
+Episode 10/300: turn 5, candidate 2/4 generating.
+Episode 10/300: turn 5, candidate 2/4 complete.
+Episode 10/300: turn 5, candidate 3/4 generating.
+Episode 10/300: turn 5, candidate 3/4 complete.
+Episode 10/300: turn 5, candidate 4/4 generating.
+Episode 10/300: turn 5, candidate 4/4 complete.
+Episode 10/300: rollout complete; running 2 GRPO updates...
+Episode 10/300: GRPO update 1/2...
+Episode 10/300: GRPO update 2/2...
+Episode 10/300 complete; reward=0.1440; GPU memory: allocated=3105.6 MiB, reserved=15540.0 MiB, peak allocated=11674.4 MiB, peak reserved=15540.0 MiB; elapsed=116.2s
+Episode 11/300: choosing learner state...
+Episode 11/300: turn 1/5, sampling 4 candidates...
+Episode 11/300: turn 1, candidate 1/4 generating.
+Episode 11/300: turn 1, candidate 1/4 complete.
+Episode 11/300: turn 1, candidate 2/4 generating.
+Episode 11/300: turn 1, candidate 2/4 complete.
+Episode 11/300: turn 1, candidate 3/4 generating.
+Episode 11/300: turn 1, candidate 3/4 complete.
+Episode 11/300: turn 1, candidate 4/4 generating.
+Episode 11/300: turn 1, candidate 4/4 complete.
+Episode 11/300: turn 2/5, sampling 4 candidates...
+Episode 11/300: turn 2, candidate 1/4 generating.
+Episode 11/300: turn 2, candidate 1/4 complete.
+Episode 11/300: turn 2, candidate 2/4 generating.
+Episode 11/300: turn 2, candidate 2/4 complete.
+Episode 11/300: turn 2, candidate 3/4 generating.
+Episode 11/300: turn 2, candidate 3/4 complete.
+Episode 11/300: turn 2, candidate 4/4 generating.
+Episode 11/300: turn 2, candidate 4/4 complete.
+Episode 11/300: turn 3/5, sampling 4 candidates...
+Episode 11/300: turn 3, candidate 1/4 generating.
+Episode 11/300: turn 3, candidate 1/4 complete.
+Episode 11/300: turn 3, candidate 2/4 generating.
+Episode 11/300: turn 3, candidate 2/4 complete.
+Episode 11/300: turn 3, candidate 3/4 generating.
+Episode 11/300: turn 3, candidate 3/4 complete.
+Episode 11/300: turn 3, candidate 4/4 generating.
+Episode 11/300: turn 3, candidate 4/4 complete.
+Episode 11/300: turn 4/5, sampling 4 candidates...
+Episode 11/300: turn 4, candidate 1/4 generating.
+Episode 11/300: turn 4, candidate 1/4 complete.
+Episode 11/300: turn 4, candidate 2/4 generating.
+Episode 11/300: turn 4, candidate 2/4 complete.
+Episode 11/300: turn 4, candidate 3/4 generating.
+Episode 11/300: turn 4, candidate 3/4 complete.
+Episode 11/300: turn 4, candidate 4/4 generating.
+Episode 11/300: turn 4, candidate 4/4 complete.
+Episode 11/300: turn 5/5, sampling 4 candidates...
+Episode 11/300: turn 5, candidate 1/4 generating.
+Episode 11/300: turn 5, candidate 1/4 complete.
+Episode 11/300: turn 5, candidate 2/4 generating.
+Episode 11/300: turn 5, candidate 2/4 complete.
+Episode 11/300: turn 5, candidate 3/4 generating.
+Episode 11/300: turn 5, candidate 3/4 complete.
+Episode 11/300: turn 5, candidate 4/4 generating.
+Episode 11/300: turn 5, candidate 4/4 complete.
+Episode 11/300: rollout complete; running 2 GRPO updates...
+Episode 11/300: GRPO update 1/2...
+Episode 11/300: GRPO update 2/2...
+Episode 11/300 complete; reward=0.2403; GPU memory: allocated=3105.6 MiB, reserved=15544.0 MiB, peak allocated=11645.4 MiB, peak reserved=15544.0 MiB; elapsed=113.8s
+Episode 12/300: choosing learner state...
+Episode 12/300: turn 1/5, sampling 4 candidates...
+Episode 12/300: turn 1, candidate 1/4 generating.
+Episode 12/300: turn 1, candidate 1/4 complete.
+Episode 12/300: turn 1, candidate 2/4 generating.
+Episode 12/300: turn 1, candidate 2/4 complete.
+Episode 12/300: turn 1, candidate 3/4 generating.
+Episode 12/300: turn 1, candidate 3/4 complete.
+Episode 12/300: turn 1, candidate 4/4 generating.
+Episode 12/300: turn 1, candidate 4/4 complete.
+Episode 12/300: turn 2/5, sampling 4 candidates...
+Episode 12/300: turn 2, candidate 1/4 generating.
+Episode 12/300: turn 2, candidate 1/4 complete.
+Episode 12/300: turn 2, candidate 2/4 generating.
+Episode 12/300: turn 2, candidate 2/4 complete.
+Episode 12/300: turn 2, candidate 3/4 generating.
+Episode 12/300: turn 2, candidate 3/4 complete.
+Episode 12/300: turn 2, candidate 4/4 generating.
+Episode 12/300: turn 2, candidate 4/4 complete.
+Episode 12/300: turn 3/5, sampling 4 candidates...
+Episode 12/300: turn 3, candidate 1/4 generating.
+Episode 12/300: turn 3, candidate 1/4 complete.
+Episode 12/300: turn 3, candidate 2/4 generating.
+Episode 12/300: turn 3, candidate 2/4 complete.
+Episode 12/300: turn 3, candidate 3/4 generating.
+Episode 12/300: turn 3, candidate 3/4 complete.
+Episode 12/300: turn 3, candidate 4/4 generating.
+Episode 12/300: turn 3, candidate 4/4 complete.
+Episode 12/300: turn 4/5, sampling 4 candidates...
+Episode 12/300: turn 4, candidate 1/4 generating.
+Episode 12/300: turn 4, candidate 1/4 complete.
+Episode 12/300: turn 4, candidate 2/4 generating.
+Episode 12/300: turn 4, candidate 2/4 complete.
+Episode 12/300: turn 4, candidate 3/4 generating.
+Episode 12/300: turn 4, candidate 3/4 complete.
+Episode 12/300: turn 4, candidate 4/4 generating.
+Episode 12/300: turn 4, candidate 4/4 complete.
+Episode 12/300: turn 5/5, sampling 4 candidates...
+Episode 12/300: turn 5, candidate 1/4 generating.
+Episode 12/300: turn 5, candidate 1/4 complete.
+Episode 12/300: turn 5, candidate 2/4 generating.
+Episode 12/300: turn 5, candidate 2/4 complete.
+Episode 12/300: turn 5, candidate 3/4 generating.
+Episode 12/300: turn 5, candidate 3/4 complete.
+Episode 12/300: turn 5, candidate 4/4 generating.
+Episode 12/300: turn 5, candidate 4/4 complete.
+Episode 12/300: rollout complete; running 2 GRPO updates...
+Episode 12/300: GRPO update 1/2...
+Episode 12/300: GRPO update 2/2...
+Episode 12/300 complete; reward=0.2316; GPU memory: allocated=3105.6 MiB, reserved=15544.0 MiB, peak allocated=11618.5 MiB, peak reserved=15544.0 MiB; elapsed=114.0s
+Episode 13/300: choosing learner state...
+Episode 13/300: turn 1/5, sampling 4 candidates...
+Episode 13/300: turn 1, candidate 1/4 generating.
+Episode 13/300: turn 1, candidate 1/4 complete.
+Episode 13/300: turn 1, candidate 2/4 generating.
+Episode 13/300: turn 1, candidate 2/4 complete.
+Episode 13/300: turn 1, candidate 3/4 generating.
+Episode 13/300: turn 1, candidate 3/4 complete.
+Episode 13/300: turn 1, candidate 4/4 generating.
+Episode 13/300: turn 1, candidate 4/4 complete.
+Episode 13/300: turn 2/5, sampling 4 candidates...
+Episode 13/300: turn 2, candidate 1/4 generating.
+Episode 13/300: turn 2, candidate 1/4 complete.
+Episode 13/300: turn 2, candidate 2/4 generating.
+Episode 13/300: turn 2, candidate 2/4 complete.
+Episode 13/300: turn 2, candidate 3/4 generating.
+Episode 13/300: turn 2, candidate 3/4 complete.
+Episode 13/300: turn 2, candidate 4/4 generating.
+Episode 13/300: turn 2, candidate 4/4 complete.
+Episode 13/300: turn 3/5, sampling 4 candidates...
+Episode 13/300: turn 3, candidate 1/4 generating.
+Episode 13/300: turn 3, candidate 1/4 complete.
+Episode 13/300: turn 3, candidate 2/4 generating.
+Episode 13/300: turn 3, candidate 2/4 complete.
+Episode 13/300: turn 3, candidate 3/4 generating.
+Episode 13/300: turn 3, candidate 3/4 complete.
+Episode 13/300: turn 3, candidate 4/4 generating.
+Episode 13/300: turn 3, candidate 4/4 complete.
+Episode 13/300: turn 4/5, sampling 4 candidates...
+Episode 13/300: turn 4, candidate 1/4 generating.
+Episode 13/300: turn 4, candidate 1/4 complete.
+Episode 13/300: turn 4, candidate 2/4 generating.
+Episode 13/300: turn 4, candidate 2/4 complete.
+Episode 13/300: turn 4, candidate 3/4 generating.
+Episode 13/300: turn 4, candidate 3/4 complete.
+Episode 13/300: turn 4, candidate 4/4 generating.
+Episode 13/300: turn 4, candidate 4/4 complete.
+Episode 13/300: turn 5/5, sampling 4 candidates...
+Episode 13/300: turn 5, candidate 1/4 generating.
+Episode 13/300: turn 5, candidate 1/4 complete.
+Episode 13/300: turn 5, candidate 2/4 generating.
+Episode 13/300: turn 5, candidate 2/4 complete.
+Episode 13/300: turn 5, candidate 3/4 generating.
+Episode 13/300: turn 5, candidate 3/4 complete.
+Episode 13/300: turn 5, candidate 4/4 generating.
+Episode 13/300: turn 5, candidate 4/4 complete.
+Episode 13/300: rollout complete; running 2 GRPO updates...
+Episode 13/300: GRPO update 1/2...
+Episode 13/300: GRPO update 2/2...
+Episode 13/300 complete; reward=0.2263; GPU memory: allocated=3105.6 MiB, reserved=16930.0 MiB, peak allocated=12217.9 MiB, peak reserved=16930.0 MiB; elapsed=121.9s
+Episode 14/300: choosing learner state...
+Episode 14/300: turn 1/5, sampling 4 candidates...
+Episode 14/300: turn 1, candidate 1/4 generating.
+Episode 14/300: turn 1, candidate 1/4 complete.
+Episode 14/300: turn 1, candidate 2/4 generating.
+Episode 14/300: turn 1, candidate 2/4 complete.
+Episode 14/300: turn 1, candidate 3/4 generating.
+Episode 14/300: turn 1, candidate 3/4 complete.
+Episode 14/300: turn 1, candidate 4/4 generating.
+Episode 14/300: turn 1, candidate 4/4 complete.
+Episode 14/300: turn 2/5, sampling 4 candidates...
+Episode 14/300: turn 2, candidate 1/4 generating.
+Episode 14/300: turn 2, candidate 1/4 complete.
+Episode 14/300: turn 2, candidate 2/4 generating.
+Episode 14/300: turn 2, candidate 2/4 complete.
+Episode 14/300: turn 2, candidate 3/4 generating.
+Episode 14/300: turn 2, candidate 3/4 complete.
+Episode 14/300: turn 2, candidate 4/4 generating.
+Episode 14/300: turn 2, candidate 4/4 complete.
+Episode 14/300: turn 3/5, sampling 4 candidates...
+Episode 14/300: turn 3, candidate 1/4 generating.
+Episode 14/300: turn 3, candidate 1/4 complete.
+Episode 14/300: turn 3, candidate 2/4 generating.
+Episode 14/300: turn 3, candidate 2/4 complete.
+Episode 14/300: turn 3, candidate 3/4 generating.
+Episode 14/300: turn 3, candidate 3/4 complete.
+Episode 14/300: turn 3, candidate 4/4 generating.
+Episode 14/300: turn 3, candidate 4/4 complete.
+Episode 14/300: turn 4/5, sampling 4 candidates...
+Episode 14/300: turn 4, candidate 1/4 generating.
+Episode 14/300: turn 4, candidate 1/4 complete.
+Episode 14/300: turn 4, candidate 2/4 generating.
+Episode 14/300: turn 4, candidate 2/4 complete.
+Episode 14/300: turn 4, candidate 3/4 generating.
+Episode 14/300: turn 4, candidate 3/4 complete.
+Episode 14/300: turn 4, candidate 4/4 generating.
+Episode 14/300: turn 4, candidate 4/4 complete.
+Episode 14/300: turn 5/5, sampling 4 candidates...
+Episode 14/300: turn 5, candidate 1/4 generating.
+Episode 14/300: turn 5, candidate 1/4 complete.
+Episode 14/300: turn 5, candidate 2/4 generating.
+Episode 14/300: turn 5, candidate 2/4 complete.
+Episode 14/300: turn 5, candidate 3/4 generating.
+Episode 14/300: turn 5, candidate 3/4 complete.
+Episode 14/300: turn 5, candidate 4/4 generating.
+Episode 14/300: turn 5, candidate 4/4 complete.
+Episode 14/300: rollout complete; running 2 GRPO updates...
+Episode 14/300: GRPO update 1/2...
+Episode 14/300: GRPO update 2/2...
+Episode 14/300 complete; reward=0.1424; GPU memory: allocated=3105.6 MiB, reserved=16930.0 MiB, peak allocated=11989.8 MiB, peak reserved=16930.0 MiB; elapsed=113.6s
+Episode 15/300: choosing learner state...
+Episode 15/300: turn 1/5, sampling 4 candidates...
+Episode 15/300: turn 1, candidate 1/4 generating.
+Episode 15/300: turn 1, candidate 1/4 complete.
+Episode 15/300: turn 1, candidate 2/4 generating.
+Episode 15/300: turn 1, candidate 2/4 complete.
+Episode 15/300: turn 1, candidate 3/4 generating.
+Episode 15/300: turn 1, candidate 3/4 complete.
+Episode 15/300: turn 1, candidate 4/4 generating.
+Episode 15/300: turn 1, candidate 4/4 complete.
+Episode 15/300: turn 2/5, sampling 4 candidates...
+Episode 15/300: turn 2, candidate 1/4 generating.
+Episode 15/300: turn 2, candidate 1/4 complete.
+Episode 15/300: turn 2, candidate 2/4 generating.
+Episode 15/300: turn 2, candidate 2/4 complete.
+Episode 15/300: turn 2, candidate 3/4 generating.
+Episode 15/300: turn 2, candidate 3/4 complete.
+Episode 15/300: turn 2, candidate 4/4 generating.
+Episode 15/300: turn 2, candidate 4/4 complete.
+Episode 15/300: turn 3/5, sampling 4 candidates...
+Episode 15/300: turn 3, candidate 1/4 generating.
+Episode 15/300: turn 3, candidate 1/4 complete.
+Episode 15/300: turn 3, candidate 2/4 generating.
+Episode 15/300: turn 3, candidate 2/4 complete.
+Episode 15/300: turn 3, candidate 3/4 generating.
+Episode 15/300: turn 3, candidate 3/4 complete.
+Episode 15/300: turn 3, candidate 4/4 generating.
+Episode 15/300: turn 3, candidate 4/4 complete.
+Episode 15/300: turn 4/5, sampling 4 candidates...
+Episode 15/300: turn 4, candidate 1/4 generating.
+Episode 15/300: turn 4, candidate 1/4 complete.
+Episode 15/300: turn 4, candidate 2/4 generating.
+Episode 15/300: turn 4, candidate 2/4 complete.
+Episode 15/300: turn 4, candidate 3/4 generating.
+Episode 15/300: turn 4, candidate 3/4 complete.
+Episode 15/300: turn 4, candidate 4/4 generating.
+Episode 15/300: turn 4, candidate 4/4 complete.
+Episode 15/300: turn 5/5, sampling 4 candidates...
+Episode 15/300: turn 5, candidate 1/4 generating.
+Episode 15/300: turn 5, candidate 1/4 complete.
+Episode 15/300: turn 5, candidate 2/4 generating.
+Episode 15/300: turn 5, candidate 2/4 complete.
+Episode 15/300: turn 5, candidate 3/4 generating.
+Episode 15/300: turn 5, candidate 3/4 complete.
+Episode 15/300: turn 5, candidate 4/4 generating.
+Episode 15/300: turn 5, candidate 4/4 complete.
+Episode 15/300: rollout complete; running 2 GRPO updates...
+Episode 15/300: GRPO update 1/2...
+Episode 15/300: GRPO update 2/2...
+Episode 15/300 complete; reward=0.2073; GPU memory: allocated=3105.6 MiB, reserved=16930.0 MiB, peak allocated=12037.9 MiB, peak reserved=16930.0 MiB; elapsed=115.7s
+Episode 16/300: choosing learner state...
+Episode 16/300: turn 1/5, sampling 4 candidates...
+Episode 16/300: turn 1, candidate 1/4 generating.
+Episode 16/300: turn 1, candidate 1/4 complete.
+Episode 16/300: turn 1, candidate 2/4 generating.
+Episode 16/300: turn 1, candidate 2/4 complete.
+Episode 16/300: turn 1, candidate 3/4 generating.
+Episode 16/300: turn 1, candidate 3/4 complete.
+Episode 16/300: turn 1, candidate 4/4 generating.
+Episode 16/300: turn 1, candidate 4/4 complete.
+Episode 16/300: turn 2/5, sampling 4 candidates...
+Episode 16/300: turn 2, candidate 1/4 generating.
+Episode 16/300: turn 2, candidate 1/4 complete.
+Episode 16/300: turn 2, candidate 2/4 generating.
+Episode 16/300: turn 2, candidate 2/4 complete.
+Episode 16/300: turn 2, candidate 3/4 generating.
+Episode 16/300: turn 2, candidate 3/4 complete.
+Episode 16/300: turn 2, candidate 4/4 generating.
+Episode 16/300: turn 2, candidate 4/4 complete.
+Episode 16/300: turn 3/5, sampling 4 candidates...
+Episode 16/300: turn 3, candidate 1/4 generating.
+Episode 16/300: turn 3, candidate 1/4 complete.
+Episode 16/300: turn 3, candidate 2/4 generating.
+Episode 16/300: turn 3, candidate 2/4 complete.
+Episode 16/300: turn 3, candidate 3/4 generating.
+Traceback (most recent call last):
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_transports\default.py", line 98, in map_httpcore_exceptions
+    yield
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_transports\default.py", line 245, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 242, in handle_request
+    raise exc from None
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 224, in handle_request
+    response = connection.handle_request(pool_request.request)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 94, in handle_request
+    raise exc
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 74, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_sync\connection.py", line 117, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 203, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\rs708\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 17, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\scripts\train_grpo.py", line 311, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\scripts\train_grpo.py", line 239, in main
+    group = collect_group(
+        policy, candidate_simulator, kg, current_state, current_history,
+        config, device, int(cfg["group_size"]), episode_seed + turn,
+        progress=report_candidate, judge=judge)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\scripts\train_grpo.py", line 62, in collect_group
+    judge_scores = (judge.score(state, sampled["action"], sampled["response"])
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\adaptive_tutor\training\llm_judge.py", line 111, in score
+    result = self.client.models.generate_content(
+        model=self.model,
+    ...<6 lines>...
+        ),
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\models.py", line 6052, in generate_content
+    response = self._generate_content_with_continuation(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\models.py", line 5893, in _generate_content_with_continuation
+    response = self._generate_content(
+        model=model, contents=contents, config=call_config
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\models.py", line 4441, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\_api_client.py", line 2179, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\_api_client.py", line 1955, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rs708\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rs708\AppData\Local\Programs\Python\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\google\genai\_api_client.py", line 1931, in _request_once
+    response = self._httpx_client.send(httpx_request, stream=stream)  # type: ignore[union-attr, arg-type]
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_client.py", line 979, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_client.py", line 1007, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_client.py", line 1042, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_client.py", line 1075, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_transports\default.py", line 244, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\rs708\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\rs708\Documents\major_project_new_raashi\adaptive_tutoring_SLM_RL\.venv\Lib\site-packages\httpx2\_transports\default.py", line 115, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 11001] getaddrinfo failed

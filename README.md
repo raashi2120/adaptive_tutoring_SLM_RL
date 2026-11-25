@@ -98,6 +98,14 @@ After GAT pretraining, run:
 python scripts/train_grpo.py
 ```
 
+To train GRPO and then evaluate the resulting policy in one command, run:
+
+```powershell
+python scripts/run_grpo_and_evaluate.py
+```
+
+If the configured GRPO output directory already contains files, the runner stops rather than replacing them. Back up the existing run or pass `--overwrite` to intentionally start over in that directory.
+
 GRPO inherits the episode count and five-turn episode length from the PPO settings unless overridden in a `grpo` section in `configs/config.yaml`. At each turn it samples a group of four candidate tutoring actions, scores each candidate with the simulator and (when enabled) the configured LLM judge, then uses within-group combined-reward advantages for training. One sampled candidate is committed to the episode simulator, which continues through the remaining turns. Metrics include simulator-only `total_reward`, combined `total_training_reward`, judge scores, and per-turn candidate groups. Learner starts are selected deterministically from the configured seed in both PPO and GRPO so reruns with matching settings use the same learner/history prefixes. Results are written to `artifacts/grpo/`.
 
 For a head-to-head comparison, rerun both trainers with the same shared simulator and episode settings. Each episode then contains the same number of sequential learner turns and reports the same episode-level outcomes; GRPO's candidate rewards remain internal training signals and should not be compared directly to PPO episode rewards.

@@ -1156,15 +1156,3 @@ These include policy checkpoints, episode metrics, judge scores, and candidate-g
 
 ---
 
-## 18. Limitations
-
-The current framework uses a configurable stochastic learner simulator rather than real student interactions.
-
-Consequently:
-
-- Simulated mastery changes depend on the configured action effects and response parameters.
-- Reward improvements reflect the simulator's assumptions.
-- LLM judge scores provide an additional evaluation signal but do not establish actual learning effectiveness.
-- The framework has not been validated through a controlled study with human learners.
-
-The results should therefore be interpreted as a comparison of PPO and GRPO under a controlled simulated tutoring environment, rather than as evidence of real-world educational improvement.
